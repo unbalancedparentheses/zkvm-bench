@@ -36,3 +36,17 @@
   (no gain on a 2.4 Mgas block). ZisK reth sample block 24626900 (16 Mgas, 221 txs) proved in ~8 s
   (EXECUTE 1.0 s + inner proofs 6.5 s + final 0.2 s) but failed to save: `-o` wants a file path. Fixed.
 - Destroyed smoke host 64629526 (~1h20m, ~$1.5).
+- **Fresh blocks are not possible with free RPCs.** Witnesses rebuilt from `eth_getProof` lack the trie nodes a
+  block needs for deletions: Lambda (`NodeNotFoundOnBranchNode`), ZisK reth (zeth-mpt panic) and ZisK ethrex
+  guests all reject them, and rsp's host check finds a state-root mismatch. ethrex-replay only passes because it
+  executes with live RPC access. Fresh blocks need `debug_executionWitness` from a reth/ethrex node (own node or
+  paid provider). drpc's public endpoint also hit its global rate limit.
+- **Inputs used instead:** the 15 mainnet blocks whose real `debug_executionWitness` witnesses ship in
+  zisk-eth-client v0.14.0 (`bin/guests/stateless-validator-reth/inputs`), blocks 24626900–26235168,
+  5–58 Mgas, 60–641 txs. `inputs/zisk_reth_witness.py` extracts each witness; the shim serves it, and
+  ethrex-replay (→ Lambda converter), ZisK input-gen (ethrex) and rsp (Pico) build their inputs from it.
+  ZisK reth uses the original sample file. All 15 × 4 inputs built and execute (checked 58.9 Mgas block 24628611
+  on Lambda and ZisK ethrex). Hashes: `inputs.sha256`; block list: `blocks.tsv`.
+- Pico's `single_node_mle.sh` builds with `CARGO_BUILD_JOBS=8` by default; set to all cores.
+- Matrix started 20:20 UTC on the 8×5090 host, 1 run per block per configuration, every proof verified.
+  First row: Lambda 1 GPU, block 24626900 (16 Mgas): 8.03 s, verified.

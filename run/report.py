@@ -10,12 +10,11 @@ from pathlib import Path
 out = Path(sys.argv[1]); inputs = Path(sys.argv[2] if len(sys.argv) > 2 else "/work/inputs")
 rows = list(csv.DictReader(open(out / "results.tsv"), delimiter="\t"))
 gas = {}
-for c in (inputs / "caches").glob("cache_mainnet_*.json"):
-    try:
-        b = json.loads(c.read_text())["blocks"][0]["header"]
-        gas[c.stem.split("_")[-1]] = int(str(b.get("gas_used", 0)), 0) if isinstance(b.get("gas_used"), str) else b.get("gas_used")
-    except Exception:
-        pass
+bt = out / "blocks.tsv"
+if bt.exists():
+    for r in csv.DictReader(open(bt), delimiter="\t"):
+        gas[r["block"]] = f'{r["mgas"]}M / {r["txs"]} tx'
+
 GPUS = lambda m: m.split("gpu")[0]
 best = defaultdict(lambda: None)  # (block, prover, guest, mode) -> (seconds, verified)
 fails = defaultdict(int)
@@ -32,7 +31,7 @@ cols = sorted({(p, g, m) for (_, p, g, m) in list(best) + list(fails)}, key=lamb
 blocks = sorted({k[0] for k in list(best) + list(fails)})
 md = ["# Results", "", f"Source: `{out.name}/results.tsv` (every run, raw logs in `logs/`, hardware in `hw/`).",
       "Cell: seconds of the warm run, verified. `FAIL`: no verified proof. Blank: not run.", ""]
-md.append("| block | gas | " + " | ".join(f"{p} {g} {m}" for p, g, m in cols) + " |")
+md.append("| block | gas / txs | " + " | ".join(f"{p} {g} {m}" for p, g, m in cols) + " |")
 md.append("|---|---|" + "---|" * len(cols))
 for b in blocks:
     cells = []
