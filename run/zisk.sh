@@ -33,7 +33,7 @@ for in in "$@"; do
   for r in $(seq 1 "$RUNS"); do
     dir=$OUT/proofs/zisk-$MODE-$GUEST-$b; rm -rf "$dir"; mkdir -p "$dir"
     log=$OUT/logs/zisk-$MODE-$GUEST-$b-$r.log
-    cmd=(cargo-zisk prove -e "$ELF" -i "$in" --asm --gpu -u "${extra[@]}" -o "$dir")
+    cmd=(cargo-zisk prove -e "$ELF" -i "$in" --asm --gpu -u "${extra[@]}" -o "$dir/proof.bin")
     if [ "$MODE" = 8gpu-mpi4 ]; then
       t=$(( $(nproc) / 4 ))
       cmd=(mpirun --allow-run-as-root --bind-to none -np 4 -x OMP_NUM_THREADS=$t -x RAYON_NUM_THREADS=$t
@@ -41,7 +41,7 @@ for in in "$@"; do
     fi
     if CUDA_VISIBLE_DEVICES=$cards "${cmd[@]}" > "$log" 2>&1; then
       s=$(grep -oiP 'proving time[^0-9]*\K[0-9.]+' "$log" | tail -1)
-      p=$(find "$dir" -name '*.bin' -newer "$in" -printf '%s %p\n' | sort -n | tail -1 | cut -d' ' -f2)
+      p=$dir/proof.bin; [ -f "$p" ] || p=
       v=no; [ -n "$p" ] && cargo-zisk verify -p "$p" >> "$log" 2>&1 && v=yes
       record zisk "$MODE" "$GUEST" "$b" "$r" "${s:-NA}" "$( [ -n "$p" ] && stat -c%s "$p" || echo NA)" "$v" "${ZISK_PROOF:-final}"
     else
