@@ -54,3 +54,10 @@
   the failed grep ended the script after one block without writing a row. Fixed; restarted the queue as
   ZisK 1 GPU (ethrex, reth) → Pico 1 GPU → matrix phases 8, 2. ZisK per block ≈ 25 s wall
   (prove + verify + process start) once its ROM files exist (one-time ROM setup ≈ 2 min per ELF).
+- 20:58 UTC: Pico one-process-per-block spent ~7.5 min per block outside the timed window (keygen 166 s +
+  CUDA JIT warm-up); first block 24626900: e2e-compress 10.39 s. Switched run/pico.sh to one resident process
+  per GPU configuration (`MLE_BLOCKS=...`), the shape of Pico's own `sweep_reth_mle.sh`, which its authors
+  call the only one whose per-block e2e means production. A warm-up block is proved first and not recorded.
+  The per-process attempt's log is kept under `logs/pico-per-process-attempt/`.
+  Note: Lambda and ZisK run one process per block; their reported timers also exclude setup
+  (Lambda `Proving time`, ZisK `Proof generated in`).
