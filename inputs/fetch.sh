@@ -21,7 +21,7 @@ for i in $(seq 0 $((N - 1))); do
   b=$(( first - i ))
   t0=$(date +%s)
   if ! REPLAY_RPC_RPS=${REPLAY_RPC_RPS:-20} $WORK/ethrex-replay/target/release/ethrex-replay block $b \
-       --rpc-url "$RPC_UPSTREAM" --cache-dir $D/caches --cache-level on --no-zkvm \
+       --rpc-url http://127.0.0.1:18545 --cache-dir $D/caches --cache-level on --no-zkvm \
        > $D/logs/replay_$b.log 2>&1; then
     echo "$b replay FAILED ($(tail -1 $D/logs/replay_$b.log))" | tee -a $D/logs/fetch.log; continue
   fi

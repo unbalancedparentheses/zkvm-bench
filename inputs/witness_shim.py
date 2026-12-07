@@ -4,7 +4,9 @@
 Free public RPCs do not expose `debug_executionWitness`. ethrex-replay builds the same witness
 (its cache's `witness` field is the RPC format: state, keys, codes, headers) from `eth_getProof`.
 This shim answers `debug_executionWitness` / `debug_executionWitnessByBlockHash` from those
-caches, and forwards every other call to an upstream RPC. Pointing ZisK's input-gen and Pico's
+caches, and forwards every other call to an upstream RPC. For a block it has no cache for it answers
+"Method not found", the one error ethrex-replay treats as "fall back to eth_getProof"; so ethrex-replay
+itself also runs through the shim (the free RPCs answer with other messages, which it does not accept). Pointing ZisK's input-gen and Pico's
 rsp at it gives every prover the same witness bytes.
 
     witness_shim.py --caches DIR --upstream URL [--port 8545]
@@ -66,7 +68,7 @@ class Shim(BaseHTTPRequestHandler):
             w = self.witness(number)
             if w is None:
                 return {"jsonrpc": "2.0", "id": call.get("id"),
-                        "error": {"code": -32000, "message": f"no cached witness for block {number}"}}
+                        "error": {"code": -32601, "message": f"Method not found (no cached witness for block {number})"}}
             return {"jsonrpc": "2.0", "id": call.get("id"), "result": w}
         if method == "debug_executionWitnessByBlockHash":
             header = json.loads(self.forward(json.dumps({
