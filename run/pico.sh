@@ -14,7 +14,7 @@ NGPU=$1; RUNS=$2; IN=$3
 OUT=${OUT:-$WORK/results}; mkdir -p "$OUT/logs"
 TSV=$OUT/results.tsv
 [ -f "$TSV" ] || printf 'prover\tmode\tguest\tblock\trun\tseconds\tproof_bytes\tverified\tnote\n' > "$TSV"
-cd "$WORK/pico"
+cd "$WORK/pico"; ulimit -n "$(ulimit -Hn)"
 export CUDA_ARCH=120 CUDAHOSTCXX=/usr/bin/g++-11 LD_LIBRARY_PATH=$PWD:${LD_LIBRARY_PATH:-}
 export CUDA_VISIBLE_DEVICES=$(seq -s, 0 $((NGPU - 1)))
 mode=${NGPU}gpu

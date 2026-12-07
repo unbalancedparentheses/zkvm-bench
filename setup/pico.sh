@@ -4,6 +4,7 @@
 set -euo pipefail
 . "$(dirname "$0")/../versions.env"; . "$HOME/.cargo/env"
 export CUDA_ARCH=120 CUDAHOSTCXX=/usr/bin/g++-11
+ulimit -n "$(ulimit -Hn)"   # generate_crates opens many files
 ln -sf /usr/lib/x86_64-linux-gnu/libtcmalloc.so.4 /usr/lib/x86_64-linux-gnu/libtcmalloc.so
 cd "$WORK"
 [ -d pico ] || git clone -b "$PICO_REV" https://github.com/brevis-network/pico
