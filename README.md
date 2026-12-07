@@ -11,6 +11,18 @@ mainnet blocks on RTX 5090s, with 1, 2 and 8 GPUs:
 
 Work in progress. The running log is [LOG.md](LOG.md).
 
+## Results (2026-12-07)
+
+Median seconds over 12 common mainnet blocks (5–58 Mgas), all proofs verified. Full table, per-block
+results and caveats: [results/20261207-8x5090/SUMMARY.md](results/20261207-8x5090/SUMMARY.md).
+
+| | 1 GPU | 2 GPUs | 8 GPUs |
+|---|---|---|---|
+| Lambda #1014 (ethrex) | **8.55** | 7.69 (split) | 8.88 (cluster 2×4) |
+| ZisK 1.4.0-alpha (ethrex) | 9.00 | 5.26 | 3.50 |
+| ZisK (reth) | 9.10 | **5.31** | **2.68** (mpi ×4) |
+| Pico 3.2.0 (reth) | 12.09 | 7.01 | 5.13 |
+
 ## Method
 
 - **One machine for everyone.** Every prover runs on the same rented host, one
