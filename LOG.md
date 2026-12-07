@@ -15,3 +15,7 @@
   don't either). ethrex-replay builds the same `RpcExecutionWitness` from `eth_getProof` on a free RPC.
   `inputs/witness_shim.py` serves `debug_executionWitness` from those caches and forwards everything else, so
   ZisK's input-gen and Pico's rsp read the same witness bytes as Lambda's converter.
+- Smoke host: Vast memlock is 64 KB and cannot be raised inside the container (`ulimit -l unlimited` refused).
+  Real cost is $1.09/h with storage.
+- Lambda built (`cli --features cuda` in 1m20s). Smoke run, PR reference block 25368371 (2.4 Mgas), 1×5090 on
+  EPYC 7742: 8.209 s and 8.280 s (`Proving time`), proof 343 KB at `--compression 1`, both verified.
