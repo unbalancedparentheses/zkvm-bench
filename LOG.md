@@ -25,3 +25,13 @@
 - ZisK: zisk-eth-client needs `git submodule update --init` (third_party/ziskethone). `cargo-zisk prove` has
   `-u/--unlock-mapped-memory`, used because of the memlock cap.
 - Pico: `generate_crates` failed with EMFILE at the default 1024 open files; raised to the hard limit.
+- N/A combinations: Lambda+reth (lambda_vm has no reth guest); Pico+ethrex (brevis ethrex `feat/pico-guest`
+  builds only through ere on Pico 3.1.x, incompatible with 3.2 keys and proofs).
+- ZisK's committed ethrex sample inputs trap at step 3128 under the v0.14.0 `zec-ethrex` guest (stale samples);
+  the reth samples run. Our inputs come from the same `input-gen` version, so they match.
+- Inputs: flashbots' `eth_getProof` window is too short; drpc works but 403s Python's default User-Agent and
+  rate-limits (429) at 12 parallel fetches. One block takes ~20 min (pre-execution + witness, latency-bound).
+  Fetch is now rolling with 4 workers and a retrying shim.
+- 8×5090 host (EPYC 9B14), PR block 25368371: Lambda 1 GPU 4.73 s / 4.23 s; 2-GPU split 4.45 s / 4.65 s
+  (no gain on a 2.4 Mgas block). ZisK reth sample block 24626900 (16 Mgas, 221 txs) proved in ~8 s
+  (EXECUTE 1.0 s + inner proofs 6.5 s + final 0.2 s) but failed to save: `-o` wants a file path. Fixed.

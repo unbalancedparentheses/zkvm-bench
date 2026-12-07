@@ -36,14 +36,38 @@ Work in progress. The running log is [LOG.md](LOG.md).
 - **Reported:** median / p90 / max per configuration, share under 10 s and 12 s,
   scaling 1→2→8, proof size, security bits, cost per proof from the hourly price.
 
+## Guest matrix
+
+| | ethrex guest | reth guest |
+|---|---|---|
+| Lambda | native | N/A: lambda_vm has no reth guest (porting one is new work) |
+| ZisK | zisk-eth-client `zec-ethrex` | zisk-eth-client `zec-reth` (their ethproofs default) |
+| Pico | N/A: only through ere on Pico 3.1, whose keys/proofs are incompatible with 3.2 | brevis rsp `reth-elf` (native) |
+
+No guest runs on all three. Shared guests: ethrex (Lambda, ZisK) and reth (ZisK, Pico).
+
+## Inputs
+
+Fresh mainnet blocks, fetched at the chain head. No free RPC serves `debug_executionWitness`, so
+`ethrex-replay` builds the witness from `eth_getProof` (drpc) and `inputs/witness_shim.py` serves it as
+`debug_executionWitness` to ZisK's `input-gen` and Pico's `rsp`: every prover proves the same witness.
+Block numbers and input hashes are in each results directory (`inputs.sha256`); the input files are
+published as a release asset of this repo, so the run can be repeated without an RPC.
+
 ## Reproduce
 
-```sh
-# Vast.ai key: ~/.config/vastai/vast_api_key (never committed)
-vast/rent.sh <offer-id>          # rent the host
-vast/ssh.sh <instance-id>        # get in
-setup/base.sh                    # on the host: toolchains
-setup/lambda.sh; setup/zisk.sh; setup/pico.sh
-```
+1. Rent a host. Filter used: `num_gpus=8 gpu_name=RTX_5090 cpu_ram>=512 verified=true`, newest CPU available
+   (Zen 5 if listed; this run: EPYC 9B14 Genoa), image and digest in `versions.env`, 500 GB disk.
+   `vast/rent.sh <offer-id>`. The Vast key is read from `~/.config/vastai/vast_api_key` (never committed).
+2. Copy this repo to the host and run, as root:
+   `VAST_INSTANCE=<id> VAST_OFFER=<offer> VAST_MACHINE=<machine> run/all.sh 12 2`
+   - setup: about 25 min (ZisK's proving key and constant trees are the longest part);
+   - inputs: about 20 min per block with up to 4 at once on the free RPC (rate-limited);
+   - proving matrix: about 1–1.5 h for 12 blocks.
+   - cost at $7.47/h: about $25–35.
+3. Results land in `/work/results/<date>/`: `results.tsv` (every run), `results.md` (table and summary),
+   `logs/` (raw logs of every run), `hw/` (nvidia-smi -q, topology, lscpu, RAM, Vast ids).
+   Copy that directory into `results/` of this repo.
 
-Details per step are in each script's header.
+To prove the published inputs instead of fresh blocks, download the inputs release into `/work/inputs/`
+before `run/all.sh`; it then skips fetching.
