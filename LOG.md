@@ -35,3 +35,4 @@
 - 8×5090 host (EPYC 9B14), PR block 25368371: Lambda 1 GPU 4.73 s / 4.23 s; 2-GPU split 4.45 s / 4.65 s
   (no gain on a 2.4 Mgas block). ZisK reth sample block 24626900 (16 Mgas, 221 txs) proved in ~8 s
   (EXECUTE 1.0 s + inner proofs 6.5 s + final 0.2 s) but failed to save: `-o` wants a file path. Fixed.
+- Destroyed smoke host 64629526 (~1h20m, ~$1.5).
