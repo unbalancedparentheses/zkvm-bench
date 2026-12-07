@@ -1,0 +1,286 @@
+BLOCK POSTURE SET: LFM_WHIR_RETENTION=1 LFM_EXEC_PARALLEL=1 LAMBDA_VM_GRIND_SCAN_FACTOR=8 LAMBDA_VM_GRIND_GRID=1024 · from the environment: none · jemalloc: never purge (dirty -1, muzzy -1) · thp always, metadata_thp always
+ZF FORMAT: cap=auto whir_cap=auto fri=dp one_row=0 whir_folds=first6 whir_stack=27 whir_grind=query whir_grind_bits=18
+ZF WHIR SCHEDULES: whir_folds=first6 q=229 n=20:[6,4,4,4,2] n=21:[6,4,4,4,3] n=22:[6,4,4,4,4] n=23:[6,4,4,4,4,1] n=24:[6,4,4,4,4,2] n=25:[6,4,4,4,4,3] n=26:[6,4,4,4,4,4] n=27:[6,4,4,4,4,4,1]
+[gpu] mempool release threshold: retain all freed blocks
+[gpu] stream classes: Priority · 32 streams at priority -5 · 8 background streams at priority 0
+BLOCK PINNED POOL LOCKED: 32212254720 of 32212254720 bytes in 1.946s at the prove's entry · map+advice 0.000009s · touch 0.458290s (16 threads) · register 1.481272s · AnonHugePages 32212254720 bytes (smaps 0.006056s)
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 attempt-start t=0.000011 unix_ms=1796680110751
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 wait-input t=0.000139 unix_ms=1796680110751
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 input-received t=0.034509 unix_ms=1796680110785
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 input-checked t=0.058324 unix_ms=1796680110809
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 elf-loaded t=0.060463 unix_ms=1796680110811
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 count-pass-start t=0.060636 unix_ms=1796680110811
+BLOCK CLUSTER CUT: windows 54 · cycles 55724188 · keccak 0 · keccak256 11583 · ecrec 148 · ecsm 0 · memcpy 98801 · sha256 0 · arith256 2778 · field 0 · bn254 0 · other ecalls 2 · cut [16, 51, 53] · modelled time a machine [2307, 2156, 928, 465] ms (workers first) · pass 0.180s · weights sum-fitted-cl22-cl23
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 cut-placed t=0.240645 unix_ms=1796680110991
+[gpu] mempool release threshold: retain all freed blocks
+[gpu] stream classes: Priority · 32 streams at priority -5 · 8 background streams at priority 0
+★ BLOCK IN-ROW SIDES: page-locked (the default) (LAMBDA_VM_INROW_SIDES_PINNED)
+★ BLOCK WORD STREAM: the word families cut into chunks as the walk fills them, the default (LAMBDA_VM_WORD_STREAM)
+★ BLOCK WORD CHUNKS: part: each chunk handed out as the windows' parts its rows lie in, the default (LAMBDA_VM_WORD_CHUNKS)
+★ BLOCK HOST HOIST: pages,image,state (LAMBDA_VM_HOST_HOIST)
+★ BLOCK WALK CUTS: prescan,const,one-loop,slots,rows-sized,count-direct (LAMBDA_VM_WALK_CUTS)
+★ BLOCK FINISH EARLY: bitwise-tail,ecdas-count (LAMBDA_VM_FINISH_EARLY)
+★ BLOCK LIGHT WALK: level 2 (record mode's cycles walked without their cells, each window routed by its walker, the default) (LAMBDA_VM_LIGHT_WALK)
+BLOCK REGEN mode: Auto · LAMBDA_VM_BLOCK_REGEN unset
+★ BLOCK PAGES FIRST: the page tables handed on right after KECCAK_RND's (the default) (LAMBDA_VM_PAGES_FIRST)
+★ BLOCK CLOSE BEFORE BITWISE: off (the default; at BITWISE's arrival) (LAMBDA_VM_CLOSE_BEFORE_BITWISE)
+★ BLOCK REST AIRS: built beside the first KECCAK_RND tables (the default) (LAMBDA_VM_REST_AIRS_BESIDE)
+★ BLOCK KECCAK_RND STREAM: each table handed out during the windows once its operations are in (LAMBDA_VM_STREAM_KECCAK_RND)
+★ BLOCK KECCAK_RND GROUPS: the streamed tables packed in groups of their own (the default) (LAMBDA_VM_KECCAK_RND_OWN_GROUPS)
+BLOCK CARD FILL: families keccak_rnd,cpu,shift · streamed chunks as records: while the host has room
+★ BLOCK EXEC STREAM: lean: the walkers re-run each window from its access records, its logs into the page-locked pool (LAMBDA_VM_EXEC_STREAM)
+BLOCK EXECUTOR ENGINE: fast · shadow check off · log buffers fresh · history written (re-walk every 0 windows, 0 none)
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 execute-start t=4.198886 unix_ms=1796680114950
+BLOCK BUILDER: ready at 0.11s · image and memory state 0.04s · decode table 0.05s · DECODE's trace generated on a thread of its own · of the image's, the memory state mapped in 0.005s
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 execute-range-done t=4.528074 unix_ms=1796680115279
+BLOCK WALKERS: 6 · pass busy 0.00s · entries 0 (most 0 in one window) · walkers busy 2.03s (summed) · reorder held at most 4 · window states 0.00 GiB · 16 windows walked from their entries · the finish's state built in 0.00s · record mode: from the executor's history · walkers job wait 0.236s register wait 0.000s (summed) · hand-out permit send wait 0.180s job send wait 0.000s · slowest windows [6: 0.207s, 7: 0.190s, 1: 0.184s] · regrown word-row bytes 318386224
+BLOCK COMMIT LEAVES STREAMED: 1 of 1 joint runs committed to be retired (1 joint runs committed) · host commits 0
+BLOCK WALK COUNTS: the walkers counted 16777216 CPU ops, 234396 MEMW_R and 972039 SHIFT rows · routed by the walkers · 7 walkers' counts added in 0.030s
+BLOCK CPU LIST: none kept by the walkers · 8 CPU chunks cut from their logs · the tail's 0 ops rebuilt from its logs
+BLOCK COMMIT LEAVES STREAMED: 1 of 1 joint runs committed to be retired (1 joint runs committed) · host commits 0
+BLOCK ECREC DEFERRED: 148 calls · 112849 ECDAS rows · witnesses 5.18s (summed) · the finish waited 0.000s · joined in 0.031s
+BLOCK ECDAS COUNT: ECDAS's lookups counted beside the ECREC witnesses, on 6 planes
+BLOCK CUT PADDING: cut, the last table padded (the default) · tables (of them with a real row): KECCAK 1 (1) · KECCAK_RND 10 (10) · ECDAS 1 (1) · COPY 1 (1)
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 stream-closed-sent t=5.077413 unix_ms=1796680115828
+BLOCK COMMIT LEAVES STREAMED: 1 of 1 joint runs committed to be retired (1 joint runs committed) · host commits 0
+BLOCK REST AIRS: beside · 10 KECCAK_RND table(s) laid out before the rest's next table, 1 of them while the AIR set was building
+BLOCK REST AIRS SPLIT: the constraint set by part · inputs 0.000s · tables' AIRs 0.123s · the memory format's AIRs 0.002s
+BLOCK REST ORDER: KECCAK_RND first · 10 table(s) at [7,8,9,10,11,12,13,14,15,16]
+BLOCK REST ORDER: the page tables next · 0 table(s) at 0..0
+BLOCK COMMIT LEAVES STREAMED: 1 of 1 joint runs committed to be retired (1 joint runs committed) · host commits 0
+BLOCK REST STREAM: the rest built as the gate admits each table under a 8.00 GiB gate, held at most 4.96 GiB (built and not yet placed) · 0 acquisitions waited 0.00s for room (summed) · building at most the gate at once, 4.96 GiB the most
+BLOCK P4 ROWS: none in phase 4 · LT's, BRANCH's and BYTEWISE's lookups counted from their tables' rows · beside it, phase 4's other collectors in 0.21 s on 8 buckets (the longest 0.02 s, the shortest 0.01 s) · by source, summed over the buckets: IN_WALK 0.01 s · MUL 0.02 s · KECCAK 0.03 s · ECDAS 0.00 s · DVRM 0.00 s · ECREC 0.00 s · SHIFT 0.01 s · PADDING 0.00 s · EQ 0.02 s · ARITH256 0.00 s · ARITH256_DIV 0.00 s · LT's and KECCAK's lookups counted directly
+BLOCK BITWISE: multiplicities digest 3a07679cbc7320b9 · LT's, BRANCH's and BYTEWISE's lookups counted from their tables' rows
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 streamed-commits-done t=5.233003 unix_ms=1796680115984
+BLOCK KECCAK_RND STREAMED: 9 table(s) handed out during the windows of 10 · records on (the card fills them) · group:tables [0:5,2:4]
+BLOCK CLUSTER RANGE 0: cycles 0..16777216 · execute 0.287572s · walk 2.026832 thread-s · build 1.605104s
+BLOCK CLUSTER RANGE 0 SPLIT: windows collected at 0.680s · run built at 1.602s · finish 0.922s · executor send-blocked 0.04s · walker recv-wait 0.24s · accumulator recv-wait 0.29s · workers permit-wait 0.11s recv-wait 4.19s (summed)
+BLOCK CLUSTER RANGE 0 MARKS (since the windows' end): p0 last window 0.000 · p0 concatenate 0.189 · p0 assemble 0.189 · p0 ecrec joined 0.220 · p3 lt 0.220 · p4 bitwise 0.221 · p4 pages call 2 took 0.000s 0.221 · p5 seeded 22 kinds 0.221 · p5 KECCAK_W split by rows 0.221 · p4 bitwise beside 0.441 · p5 BITWISE 1 built 0.91-0.92 busy 0.01s 0.16GiB, 0.922 · p5 DECODE 1 built 0.22-0.22 busy 0.00s 0.05GiB, 0.922 · p5 KECCAK_RC 1 built 0.22-0.22 busy 0.00s 0.00GiB, 0.922 · p5 REGISTER 1 built 0.22-0.22 busy 0.00s 0.00GiB, 0.922 · p5 HALT 1 built 0.22-0.22 busy 0.00s 0.00GiB, 0.922 · p5 COPY 1 built 0.22-0.44 busy 0.22s 0.10GiB, 0.922 · p5 KECCAK 1 built 0.22-0.41 busy 0.19s 0.03GiB, 0.922 · p5 KECCAK_RND 1 built 0.22-0.22 busy 0.00s 0.00GiB, 0.922 · p5 ECDAS 1 built 0.22-0.91 busy 0.69s 0.07GiB, 0.922 · p5 ECREC 1 built 0.22-0.23 busy 0.00s 0.00GiB, 0.922 · p5 LT 1 built 0.22-0.39 busy 0.17s 0.01GiB, 0.922 · p5 SHIFT 1 built 0.22-0.37 busy 0.15s 0.05GiB, 0.922 · p5 MUL 1 built 0.22-0.25 busy 0.02s 0.00GiB, 0.922 · p5 DVRM 1 built 0.22-0.22 busy 0.00s 0.00GiB, 0.922 · p5 BRANCH 1 built 0.22-0.34 busy 0.12s 0.00GiB, 0.922 · p5 MEMW_R 1 built 0.22-0.25 busy 0.02s 0.01GiB, 0.922 · p5 EQ 1 built 0.22-0.33 busy 0.10s 0.05GiB, 0.922 · p5 BYTEWISE 1 built 0.22-0.36 busy 0.13s 0.01GiB, 0.922 · p5 MEM_LOAD8 1 built 0.22-0.35 busy 0.13s 0.02GiB, 0.922 · p5 MEM_STORE8 1 built 0.22-0.35 busy 0.12s 0.06GiB, 0.922 · p5 MEM_LOADW 1 built 0.22-0.42 busy 0.19s 0.08GiB, 0.922 · p5 MEM_STOREW 1 built 0.22-0.37 busy 0.15s 0.02GiB, 0.922 · p5 MEM_LOAD2W 1 built 0.22-0.41 busy 0.18s 0.06GiB, 0.922 · p5 MEM_STORE2W 1 built 0.22-0.41 busy 0.19s 0.07GiB, 0.922 · p5 MEMW_W 1 built 0.22-0.45 busy 0.22s 0.07GiB, 0.922 · p5 CPU32 1 built 0.22-0.26 busy 0.03s 0.00GiB, 0.922 · p5 ARITH256 1 built 0.22-0.22 busy 0.00s 0.00GiB, 0.922 · p5 ARITH256_DIV 1 built 0.22-0.22 busy 0.00s 0.00GiB, 0.922 · p5 longest table a family: BITWISE 0.009s DECODE 0.000s KECCAK_RC 0.000s REGISTER 0.000s HALT 0.000s COPY 0.218s KECCAK 0.188s KECCAK_RND 0.000s ECDAS 0.689s ECREC 0.005s LT 0.170s SHIFT 0.147s MUL 0.022s DVRM 0.000s BRANCH 0.116s MEMW_R 0.023s EQ 0.105s BYTEWISE 0.135s MEM_LOAD8 0.130s MEM_STORE8 0.121s MEM_LOADW 0.193s MEM_STOREW 0.150s MEM_LOAD2W 0.185s MEM_STORE2W 0.189s MEMW_W 0.224s CPU32 0.034s ARITH256 0.000s ARITH256_DIV 0.000s 0.922 · p5 LT rows 259270 of 936610 ops (0.2768 an op), 0.922 · p5 end 0.922
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 range-build-done t=5.780567 unix_ms=1796680116531
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 range-ready-sent t=5.838223 unix_ms=1796680116589
+CLUSTER TCP: worker 0 sent RangeCounts (84717408 bytes) · BITWISE 357604 non-zero of 10485760 · DECODE 51955 rows
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 range-counts-sent t=5.991071 unix_ms=1796680116742
+BLOCK COMMIT LEAVES STREAMED: 1 of 1 joint runs committed to be retired (1 joint runs committed) · host commits 0
+BLOCK COMMIT LEAVES STREAMED: 0 of 0 joint runs committed to be retired (0 joint runs committed) · host commits 0
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 final-commits-done t=6.094119 unix_ms=1796680116845
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 receipts-sent t=6.094390 unix_ms=1796680116845
+CLUSTER TCP: worker 0 receipts: 6 frames 2656 bytes, of which the 4 streamed groups' 1496 bytes
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 wait-assign t=6.094435 unix_ms=1796680116845
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 assign-received t=6.580214 unix_ms=1796680117331
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 wait-bind t=6.600994 unix_ms=1796680117352
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 leaf-assign-start t=6.601303 unix_ms=1796680117352
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 bind-received t=7.519883 unix_ms=1796680118271
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 seal-checked t=7.520105 unix_ms=1796680118271
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 base-openings-start t=7.520315 unix_ms=1796680118271
+★ ARGUE ROUND SLOT: on (the default; the GKR rounds' sums from a slot the round kernel's last block writes, a bin's trees built without a wait each; =check compares them with today's)
+★ ARGUE INPUT REAL: on (the default: each input layer kept without its padding; LAMBDA_VM_ARGUE_INPUT_REAL=check also compares with the whole layer)
+WHIR LEAN ROUNDS: 4/4 stacks selected six
+★ GRIND KNOBS: scan 8 · grid 1024 · stride keccak 262144
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 base-opening-group-0 t=7.813478 unix_ms=1796680118564 seconds=0.293109
+WHIR LEAN ROUNDS: 4/4 stacks selected six
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 base-opening-group-1 t=8.096631 unix_ms=1796680118847 seconds=0.283001
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 leaf-plan-done t=8.232062 unix_ms=1796680118983 frame=0.037327 local=0.006144 prepared=1.390342 costs=0.196728 receivers=0.000119 probes=0.000000
+WHIR LEAN ROUNDS: 3/3 stacks selected six
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 base-opening-group-2 t=8.307678 unix_ms=1796680119058 seconds=0.210975
+WHIR LEAN ROUNDS: 2/2 stacks selected six
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 base-opening-group-3 t=8.428279 unix_ms=1796680119179 seconds=0.120470
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 leaf-emit-done t=8.470025 unix_ms=1796680119221
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 leaf-compile-done t=8.563476 unix_ms=1796680119314
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 leaf-prebuild-done t=8.717575 unix_ms=1796680119468
+WHIR LEAN ROUNDS: 3/4 stacks selected six
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 leaf-validate-done t=8.808312 unix_ms=1796680119559
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 leaf-assign-checked t=8.810584 unix_ms=1796680119561
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 base-opening-group-4 t=8.865901 unix_ms=1796680119617 seconds=0.437441
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 leaf-piece-landed-0 t=8.880498 unix_ms=1796680119631
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 leaf-piece-taken-1 t=8.880564 unix_ms=1796680119631 group=0
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 leaf-piece-made-1 t=8.900862 unix_ms=1796680119652
+WHIR LEAN ROUNDS: 0/1 stacks selected six
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 leaf-piece-landed-1 t=8.937019 unix_ms=1796680119688
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 leaf-piece-taken-2 t=8.937079 unix_ms=1796680119688 group=1
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 leaf-piece-made-2 t=8.938052 unix_ms=1796680119689
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 base-opening-group-5 t=8.957724 unix_ms=1796680119708 seconds=0.091740
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 owner-groups t=8.957859 unix_ms=1796680119709 groups=6 tail=0.000001 mode=individual
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 base-openings-end t=8.957960 unix_ms=1796680119709
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 leaf-group-sender-closing t=8.958018 unix_ms=1796680119709
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 leaf-piece-landed-2 t=8.964523 unix_ms=1796680119715
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 leaf-piece-taken-3 t=8.964581 unix_ms=1796680119715 group=2
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 leaf-piece-made-3 t=8.981382 unix_ms=1796680119732
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 leaf-piece-landed-3 t=9.010780 unix_ms=1796680119762
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 leaf-piece-taken-4 t=9.010836 unix_ms=1796680119762 group=3
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 leaf-piece-made-4 t=9.011492 unix_ms=1796680119762
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 leaf-piece-landed-4 t=9.024918 unix_ms=1796680119776
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 leaf-piece-taken-5 t=9.024979 unix_ms=1796680119776 group=4
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 leaf-piece-made-5 t=9.044021 unix_ms=1796680119795
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 leaf-piece-landed-5 t=9.076123 unix_ms=1796680119827
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 leaf-piece-taken-6 t=9.076181 unix_ms=1796680119827 group=5
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 leaf-last-group t=9.076210 unix_ms=1796680119827
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 leaf-piece-made-6 t=9.077241 unix_ms=1796680119828
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 leaf-piece-landed-6 t=9.087763 unix_ms=1796680119839
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 leaf-stream-filled t=9.234472 unix_ms=1796680119985
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 leaf-group-channel-closed t=9.234586 unix_ms=1796680119985
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 leaf-stream-done t=9.234663 unix_ms=1796680119985 pieces=7 setup=0.069017 first=0.069862 last=0.277110 execute_end=0.277140 fill=0.146607
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 leaf-fill-done t=9.234806 unix_ms=1796680119986 execute=0.277139 fill=0.146594
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 leaf-arena-done t=9.234901 unix_ms=1796680119986
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 leaf-card-request t=9.235322 unix_ms=1796680119986
+RANGE LEAF 0 card 0 entry: free 30.80 GiB · used 0.62 GiB · total 31.42 GiB · ledger 0.00 GiB promised
+LEVELS CARD budget: 26.18 GiB (85 % of 30.80) for the levels, the base's 25.13 GiB back at the driver's return
+RANGE LEAF 0 card 1 entry: free 30.80 GiB · used 0.62 GiB · total 31.42 GiB · ledger 0.00 GiB promised
+LEVELS CARD budget on card 1: 26.18 GiB, 25.13 GiB back at the driver's return
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 leaf-card-acquired t=9.333742 unix_ms=1796680120084
+LEVELS STACKS level 1: 0 prepared cells · ≈ 0.00 GiB on the card · budget 26.18 GiB · group room 19.32 GiB · committed on the card, held
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 leaf-prepare-done t=9.335605 unix_ms=1796680120086
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 leaf-build-done t=9.335646 unix_ms=1796680120086
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 leaf-prove-start t=9.335674 unix_ms=1796680120086
+BLOCK COMMIT LEAVES STREAMED: 1 of 1 joint runs committed to be retired (1 joint runs committed) · host commits 0
+WHIR LEAN ROUNDS: 3/4 stacks selected six
+BLOCK INDEXED PHASE B: [(1, 445128128, 0.202185018, 0.310936006, 0, 28111998150), (0, 0, 0.0, 0.0, 0, 28111998150)] on cards [0, 1] · pinned 1 · cross-card declines 0
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 leaf-prove-end t=9.851465 unix_ms=1796680120602 prep=0.011438 phase_a=0.104090 phase_b=0.311825 prefix_pack=0.078069 record_tables=9 record_bytes=324524555 host_tables=7 host_bytes=122216448 pool_requested=true pool_ready=true
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 leaf-level-dropped t=9.863837 unix_ms=1796680120615 host=0.012013 prepared_stacks=0.000000 card_scope=0.000001 peak_rss_kib=Some(39053396)
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 leaf-send-start t=9.864017 unix_ms=1796680120615
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 leaf-proof-write-start t=9.868330 unix_ms=1796680120619 bytes=1017576 wire_bytes=1017640
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 leaf-proof-write-end t=9.868781 unix_ms=1796680120620 bytes=1017576 wire_bytes=1017640 ok=true
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 leaf-sent t=9.869083 unix_ms=1796680120620
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 leaf-opened-all-write-start t=9.875048 unix_ms=1796680120626 bytes=0 wire_bytes=64
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 leaf-opened-all-write-end t=9.875151 unix_ms=1796680120626 bytes=0 wire_bytes=64 ok=true
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 opened-all-sent t=9.875327 unix_ms=1796680120626
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 wait-finish t=9.875394 unix_ms=1796680120626
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 finish-received t=9.875923 unix_ms=1796680120627
+CLUSTER STAGE W0 a585deabbb17c6f1bd22b2f3ee864305 finish-sent t=9.876019 unix_ms=1796680120627
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 attempt-start t=0.000000 unix_ms=1796680125507
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 wait-input t=0.000041 unix_ms=1796680125507
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 input-received t=0.015588 unix_ms=1796680125522
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 input-checked t=0.026641 unix_ms=1796680125533
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 elf-loaded t=0.028156 unix_ms=1796680125535
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 count-pass-start t=0.028406 unix_ms=1796680125535
+★ BLOCK IN-ROW SIDES: page-locked (the default) (LAMBDA_VM_INROW_SIDES_PINNED)
+★ BLOCK WORD STREAM: the word families cut into chunks as the walk fills them, the default (LAMBDA_VM_WORD_STREAM)
+★ BLOCK WORD CHUNKS: part: each chunk handed out as the windows' parts its rows lie in, the default (LAMBDA_VM_WORD_CHUNKS)
+★ BLOCK HOST HOIST: pages,image,state (LAMBDA_VM_HOST_HOIST)
+★ BLOCK WALK CUTS: prescan,const,one-loop,slots,rows-sized,count-direct (LAMBDA_VM_WALK_CUTS)
+★ BLOCK FINISH EARLY: bitwise-tail,ecdas-count (LAMBDA_VM_FINISH_EARLY)
+★ BLOCK LIGHT WALK: level 2 (record mode's cycles walked without their cells, each window routed by its walker, the default) (LAMBDA_VM_LIGHT_WALK)
+BLOCK REGEN mode: Auto · LAMBDA_VM_BLOCK_REGEN unset
+★ BLOCK PAGES FIRST: the page tables handed on right after KECCAK_RND's (the default) (LAMBDA_VM_PAGES_FIRST)
+★ BLOCK CLOSE BEFORE BITWISE: off (the default; at BITWISE's arrival) (LAMBDA_VM_CLOSE_BEFORE_BITWISE)
+★ BLOCK REST AIRS: built beside the first KECCAK_RND tables (the default) (LAMBDA_VM_REST_AIRS_BESIDE)
+★ BLOCK KECCAK_RND STREAM: each table handed out during the windows once its operations are in (LAMBDA_VM_STREAM_KECCAK_RND)
+★ BLOCK KECCAK_RND GROUPS: the streamed tables packed in groups of their own (the default) (LAMBDA_VM_KECCAK_RND_OWN_GROUPS)
+BLOCK CARD FILL: families keccak_rnd,cpu,shift · streamed chunks as records: while the host has room
+★ BLOCK EXEC STREAM: lean: the walkers re-run each window from its access records, its logs into the page-locked pool (LAMBDA_VM_EXEC_STREAM)
+BLOCK EXECUTOR ENGINE: fast · shadow check off · log buffers fresh · history written (re-walk every 0 windows, 0 none)
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 execute-start t=0.050321 unix_ms=1796680125557
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 late-cut-wait t=0.065139 unix_ms=1796680125572 window=1
+BLOCK BUILDER: ready at 0.08s · image and memory state 0.01s · decode table 0.05s · DECODE's trace generated on a thread of its own · of the image's, the memory state mapped in 0.003s
+BLOCK CLUSTER CUT: windows 54 · cycles 55724188 · keccak 0 · keccak256 11583 · ecrec 148 · ecsm 0 · memcpy 98801 · sha256 0 · arith256 2778 · field 0 · bn254 0 · other ecalls 2 · cut [16, 51, 53] · modelled time a machine [2307, 2156, 928, 465] ms (workers first) · pass 0.158s · weights sum-fitted-cl22-cl23
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 cut-placed t=0.186574 unix_ms=1796680125693
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 execute-range-done t=0.452349 unix_ms=1796680125959
+BLOCK WALKERS: 6 · pass busy 0.00s · entries 0 (most 0 in one window) · walkers busy 1.85s (summed) · reorder held at most 5 · window states 0.00 GiB · 16 windows walked from their entries · the finish's state built in 0.00s · record mode: from the executor's history · walkers job wait 0.782s register wait 0.014s (summed) · hand-out permit send wait 0.106s job send wait 0.000s · slowest windows [6: 0.198s, 7: 0.165s, 1: 0.162s] · regrown word-row bytes 300326544
+BLOCK WALK COUNTS: the walkers counted 16777216 CPU ops, 234396 MEMW_R and 972039 SHIFT rows · routed by the walkers · 7 walkers' counts added in 0.033s
+BLOCK CPU LIST: none kept by the walkers · 8 CPU chunks cut from their logs · the tail's 0 ops rebuilt from its logs
+BLOCK COMMIT LEAVES STREAMED: 1 of 1 joint runs committed to be retired (1 joint runs committed) · host commits 0
+BLOCK COMMIT LEAVES STREAMED: 1 of 1 joint runs committed to be retired (1 joint runs committed) · host commits 0
+BLOCK ECREC DEFERRED: 148 calls · 112849 ECDAS rows · witnesses 4.70s (summed) · the finish waited 0.045s · joined in 0.060s
+BLOCK ECDAS COUNT: ECDAS's lookups counted beside the ECREC witnesses, on 6 planes
+BLOCK CUT PADDING: cut, the last table padded (the default) · tables (of them with a real row): KECCAK 1 (1) · KECCAK_RND 10 (10) · ECDAS 1 (1) · COPY 1 (1)
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 stream-closed-sent t=0.765477 unix_ms=1796680126272
+BLOCK COMMIT LEAVES STREAMED: 1 of 1 joint runs committed to be retired (1 joint runs committed) · host commits 0
+BLOCK REST AIRS: beside · 10 KECCAK_RND table(s) laid out before the rest's next table, 1 of them while the AIR set was building
+BLOCK REST AIRS SPLIT: the constraint set by part · inputs 0.000s · tables' AIRs 0.029s · the memory format's AIRs 0.000s
+BLOCK REST ORDER: KECCAK_RND first · 10 table(s) at [7,8,9,10,11,12,13,14,15,16]
+BLOCK REST ORDER: the page tables next · 0 table(s) at 0..0
+BLOCK COMMIT LEAVES STREAMED: 1 of 1 joint runs committed to be retired (1 joint runs committed) · host commits 0
+BLOCK REST STREAM: the rest built as the gate admits each table under a 8.00 GiB gate, held at most 4.96 GiB (built and not yet placed) · 0 acquisitions waited 0.00s for room (summed) · building at most the gate at once, 4.96 GiB the most
+BLOCK P4 ROWS: none in phase 4 · LT's, BRANCH's and BYTEWISE's lookups counted from their tables' rows · beside it, phase 4's other collectors in 0.08 s on 8 buckets (the longest 0.05 s, the shortest 0.01 s) · by source, summed over the buckets: IN_WALK 0.00 s · MUL 0.02 s · KECCAK 0.02 s · ECDAS 0.00 s · DVRM 0.00 s · ECREC 0.00 s · SHIFT 0.00 s · PADDING 0.00 s · EQ 0.04 s · ARITH256 0.00 s · ARITH256_DIV 0.00 s · LT's and KECCAK's lookups counted directly
+BLOCK BITWISE: multiplicities digest 3a07679cbc7320b9 · LT's, BRANCH's and BYTEWISE's lookups counted from their tables' rows
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 streamed-commits-done t=0.896575 unix_ms=1796680126403
+BLOCK KECCAK_RND STREAMED: 9 table(s) handed out during the windows of 10 · records on (the card fills them) · group:tables [0:5,2:4]
+BLOCK CLUSTER RANGE 0: cycles 0..16777216 · execute 0.308972s · walk 1.853120 thread-s · build 1.377850s
+BLOCK CLUSTER RANGE 0 SPLIT: windows collected at 0.601s · run built at 1.374s · finish 0.772s · executor send-blocked 0.00s · walker recv-wait 0.80s · accumulator recv-wait 0.39s · workers permit-wait 0.09s recv-wait 3.46s (summed)
+BLOCK CLUSTER RANGE 0 MARKS (since the windows' end): p0 last window 0.000 · p0 concatenate 0.073 · p0 assemble 0.073 · p0 ecrec joined 0.133 · p3 lt 0.133 · p4 bitwise 0.135 · p4 pages call 2 took 0.000s 0.135 · p5 seeded 22 kinds 0.135 · p5 KECCAK_W split by rows 0.135 · p4 bitwise beside 0.222 · p5 BITWISE 1 built 0.76-0.77 busy 0.01s 0.16GiB, 0.772 · p5 DECODE 1 built 0.14-0.14 busy 0.00s 0.05GiB, 0.772 · p5 KECCAK_RC 1 built 0.14-0.14 busy 0.00s 0.00GiB, 0.772 · p5 REGISTER 1 built 0.14-0.14 busy 0.00s 0.00GiB, 0.772 · p5 HALT 1 built 0.14-0.14 busy 0.00s 0.00GiB, 0.772 · p5 COPY 1 built 0.14-0.30 busy 0.16s 0.10GiB, 0.772 · p5 KECCAK 1 built 0.14-0.26 busy 0.12s 0.03GiB, 0.772 · p5 KECCAK_RND 1 built 0.14-0.14 busy 0.00s 0.00GiB, 0.772 · p5 ECDAS 1 built 0.14-0.76 busy 0.63s 0.07GiB, 0.772 · p5 ECREC 1 built 0.14-0.14 busy 0.01s 0.00GiB, 0.772 · p5 LT 1 built 0.14-0.25 busy 0.11s 0.01GiB, 0.772 · p5 SHIFT 1 built 0.14-0.25 busy 0.11s 0.05GiB, 0.772 · p5 MUL 1 built 0.14-0.15 busy 0.01s 0.00GiB, 0.772 · p5 DVRM 1 built 0.14-0.14 busy 0.00s 0.00GiB, 0.772 · p5 BRANCH 1 built 0.14-0.23 busy 0.10s 0.00GiB, 0.772 · p5 MEMW_R 1 built 0.14-0.16 busy 0.02s 0.01GiB, 0.772 · p5 EQ 1 built 0.14-0.21 busy 0.08s 0.05GiB, 0.772 · p5 BYTEWISE 1 built 0.14-0.22 busy 0.09s 0.01GiB, 0.772 · p5 MEM_LOAD8 1 built 0.14-0.16 busy 0.02s 0.02GiB, 0.772 · p5 MEM_STORE8 1 built 0.14-0.23 busy 0.10s 0.06GiB, 0.772 · p5 MEM_LOADW 1 built 0.14-0.24 busy 0.11s 0.08GiB, 0.772 · p5 MEM_STOREW 1 built 0.14-0.20 busy 0.07s 0.02GiB, 0.772 · p5 MEM_LOAD2W 1 built 0.14-0.25 busy 0.11s 0.06GiB, 0.772 · p5 MEM_STORE2W 1 built 0.14-0.25 busy 0.11s 0.07GiB, 0.772 · p5 MEMW_W 1 built 0.14-0.22 busy 0.08s 0.07GiB, 0.772 · p5 CPU32 1 built 0.14-0.16 busy 0.02s 0.00GiB, 0.772 · p5 ARITH256 1 built 0.14-0.14 busy 0.00s 0.00GiB, 0.772 · p5 ARITH256_DIV 1 built 0.14-0.14 busy 0.00s 0.00GiB, 0.772 · p5 longest table a family: BITWISE 0.009s DECODE 0.000s KECCAK_RC 0.000s REGISTER 0.000s HALT 0.000s COPY 0.165s KECCAK 0.125s KECCAK_RND 0.000s ECDAS 0.627s ECREC 0.007s LT 0.112s SHIFT 0.112s MUL 0.010s DVRM 0.000s BRANCH 0.096s MEMW_R 0.024s EQ 0.076s BYTEWISE 0.087s MEM_LOAD8 0.023s MEM_STORE8 0.098s MEM_LOADW 0.107s MEM_STOREW 0.067s MEM_LOAD2W 0.113s MEM_STORE2W 0.109s MEMW_W 0.080s CPU32 0.021s ARITH256 0.000s ARITH256_DIV 0.001s 0.772 · p5 LT rows 259270 of 936610 ops (0.2768 an op), 0.772 · p5 end 0.772
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 range-build-done t=1.407050 unix_ms=1796680126914
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 range-ready-sent t=1.417295 unix_ms=1796680126924
+CLUSTER TCP: worker 0 sent RangeCounts (84717408 bytes) · BITWISE 357604 non-zero of 10485760 · DECODE 51955 rows
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 range-counts-sent t=1.591963 unix_ms=1796680127099
+BLOCK COMMIT LEAVES STREAMED: 1 of 1 joint runs committed to be retired (1 joint runs committed) · host commits 0
+BLOCK COMMIT LEAVES STREAMED: 0 of 0 joint runs committed to be retired (0 joint runs committed) · host commits 0
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 final-commits-done t=1.692720 unix_ms=1796680127199
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 receipts-sent t=1.692962 unix_ms=1796680127200
+CLUSTER TCP: worker 0 receipts: 6 frames 2656 bytes, of which the 4 streamed groups' 1496 bytes
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 wait-assign t=1.693007 unix_ms=1796680127200
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 assign-received t=2.188811 unix_ms=1796680127695
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 wait-bind t=2.208309 unix_ms=1796680127715
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 leaf-assign-start t=2.208500 unix_ms=1796680127715
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 bind-received t=3.053408 unix_ms=1796680128560
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 seal-checked t=3.053553 unix_ms=1796680128560
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 base-openings-start t=3.053726 unix_ms=1796680128560
+WHIR LEAN ROUNDS: 4/4 stacks selected six
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 base-opening-group-0 t=3.313544 unix_ms=1796680128820 seconds=0.259792
+WHIR LEAN ROUNDS: 4/4 stacks selected six
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 base-opening-group-1 t=3.594104 unix_ms=1796680129101 seconds=0.280436
+WHIR LEAN ROUNDS: 3/3 stacks selected six
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 base-opening-group-2 t=3.805015 unix_ms=1796680129312 seconds=0.210777
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 leaf-plan-done t=3.858953 unix_ms=1796680129366 frame=0.028741 local=0.006201 prepared=1.416976 costs=0.198331 receivers=0.000106 probes=0.000000
+WHIR LEAN ROUNDS: 2/2 stacks selected six
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 base-opening-group-3 t=3.922034 unix_ms=1796680129429 seconds=0.116884
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 leaf-emit-done t=4.038426 unix_ms=1796680129545
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 leaf-compile-done t=4.128153 unix_ms=1796680129635
+WHIR LEAN ROUNDS: 3/4 stacks selected six
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 leaf-prebuild-done t=4.284633 unix_ms=1796680129791
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 base-opening-group-4 t=4.353783 unix_ms=1796680129860 seconds=0.431600
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 leaf-validate-done t=4.371437 unix_ms=1796680129878
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 leaf-assign-checked t=4.372939 unix_ms=1796680129880
+WHIR LEAN ROUNDS: 0/1 stacks selected six
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 leaf-piece-landed-0 t=4.442149 unix_ms=1796680129949
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 leaf-piece-taken-1 t=4.442223 unix_ms=1796680129949 group=0
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 base-opening-group-5 t=4.442335 unix_ms=1796680129949 seconds=0.088419
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 owner-groups t=4.442408 unix_ms=1796680129949 groups=6 tail=0.000001 mode=individual
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 base-openings-end t=4.442446 unix_ms=1796680129949
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 leaf-group-sender-closing t=4.442482 unix_ms=1796680129949
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 leaf-piece-made-1 t=4.462541 unix_ms=1796680129969
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 leaf-piece-landed-1 t=4.498391 unix_ms=1796680130005
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 leaf-piece-taken-2 t=4.498453 unix_ms=1796680130005 group=1
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 leaf-piece-made-2 t=4.499385 unix_ms=1796680130006
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 leaf-piece-landed-2 t=4.519056 unix_ms=1796680130026
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 leaf-piece-taken-3 t=4.519119 unix_ms=1796680130026 group=2
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 leaf-piece-made-3 t=4.535451 unix_ms=1796680130042
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 leaf-piece-landed-3 t=4.564995 unix_ms=1796680130072
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 leaf-piece-taken-4 t=4.565055 unix_ms=1796680130072 group=3
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 leaf-piece-made-4 t=4.565672 unix_ms=1796680130072
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 leaf-piece-landed-4 t=4.578257 unix_ms=1796680130085
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 leaf-piece-taken-5 t=4.578311 unix_ms=1796680130085 group=4
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 leaf-piece-made-5 t=4.597438 unix_ms=1796680130104
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 leaf-piece-landed-5 t=4.629550 unix_ms=1796680130136
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 leaf-piece-taken-6 t=4.629606 unix_ms=1796680130136 group=5
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 leaf-last-group t=4.629635 unix_ms=1796680130136
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 leaf-piece-made-6 t=4.630679 unix_ms=1796680130137
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 leaf-piece-landed-6 t=4.641148 unix_ms=1796680130148
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 leaf-stream-filled t=4.807267 unix_ms=1796680130314
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 leaf-group-channel-closed t=4.807361 unix_ms=1796680130314
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 leaf-stream-done t=4.807405 unix_ms=1796680130314 pieces=7 setup=0.068335 first=0.069118 last=0.268094 execute_end=0.268128 fill=0.166017
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 leaf-fill-done t=4.807510 unix_ms=1796680130314 execute=0.268127 fill=0.166013
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 leaf-arena-done t=4.807580 unix_ms=1796680130314
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 leaf-card-request t=4.807865 unix_ms=1796680130314
+RANGE LEAF 0 card 0 entry: free 30.77 GiB · used 0.65 GiB · total 31.42 GiB · ledger 0.00 GiB promised
+LEVELS CARD budget: 26.15 GiB (85 % of 30.77) for the levels, the base's 25.13 GiB back at the driver's return
+RANGE LEAF 0 card 1 entry: free 30.80 GiB · used 0.62 GiB · total 31.42 GiB · ledger 0.00 GiB promised
+LEVELS CARD budget on card 1: 26.18 GiB, 25.13 GiB back at the driver's return
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 leaf-card-acquired t=4.924529 unix_ms=1796680130431
+LEVELS STACKS level 1: 0 prepared cells · ≈ 0.00 GiB on the card · budget 26.15 GiB · group room 19.32 GiB · committed on the card, held
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 leaf-prepare-done t=4.925699 unix_ms=1796680130432
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 leaf-build-done t=4.925740 unix_ms=1796680130432
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 leaf-prove-start t=4.925767 unix_ms=1796680130432
+BLOCK COMMIT LEAVES STREAMED: 1 of 1 joint runs committed to be retired (1 joint runs committed) · host commits 0
+WHIR LEAN ROUNDS: 3/4 stacks selected six
+BLOCK INDEXED PHASE B: [(1, 445128128, 0.203469824, 0.311746868, 0, 28083476825), (0, 0, 0.0, 0.0, 0, 28111998150)] on cards [0, 1] · pinned 1 · cross-card declines 0
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 leaf-prove-end t=5.437973 unix_ms=1796680130945 prep=0.011121 phase_a=0.101682 phase_b=0.313014 prefix_pack=0.075699 record_tables=9 record_bytes=324524555 host_tables=7 host_bytes=122216448 pool_requested=true pool_ready=true
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 leaf-level-dropped t=5.450359 unix_ms=1796680130957 host=0.011995 prepared_stacks=0.000000 card_scope=0.000001 peak_rss_kib=Some(39721160)
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 leaf-send-start t=5.450522 unix_ms=1796680130957
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 leaf-proof-write-start t=5.454794 unix_ms=1796680130961 bytes=1017576 wire_bytes=1017640
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 leaf-proof-write-end t=5.455256 unix_ms=1796680130962 bytes=1017576 wire_bytes=1017640 ok=true
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 leaf-sent t=5.455545 unix_ms=1796680130962
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 leaf-opened-all-write-start t=5.461553 unix_ms=1796680130968 bytes=0 wire_bytes=64
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 leaf-opened-all-write-end t=5.461881 unix_ms=1796680130968 bytes=0 wire_bytes=64 ok=true
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 opened-all-sent t=5.462031 unix_ms=1796680130969
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 wait-finish t=5.462097 unix_ms=1796680130969
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 finish-received t=5.462705 unix_ms=1796680130969
+CLUSTER STAGE W0 f0782fd7817fb8f77811fbd5ecd04b55 finish-sent t=5.462790 unix_ms=1796680130969
