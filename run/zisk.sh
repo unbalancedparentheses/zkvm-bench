@@ -10,6 +10,7 @@
 #   8gpu        same, eight cards visible, one process
 #   8gpu-mpi4   mpirun -np 4, two cards per rank (ZisK's own recommended layout for 8 cards)
 # Env: ZISK_PROOF (final|minimal, default final = VadcopFinal), OUT.
+# -u (--unlock-mapped-memory): Vast containers cap memlock at 64 KB and ZisK otherwise needs it unlimited.
 # Timing: ZisK's own proving time (input load -> final proof; excludes key load and ROM setup).
 set -euo pipefail
 . "$(dirname "$0")/../versions.env"
@@ -32,7 +33,7 @@ for in in "$@"; do
   for r in $(seq 1 "$RUNS"); do
     dir=$OUT/proofs/zisk-$MODE-$GUEST-$b; rm -rf "$dir"; mkdir -p "$dir"
     log=$OUT/logs/zisk-$MODE-$GUEST-$b-$r.log
-    cmd=(cargo-zisk prove -e "$ELF" -i "$in" --asm --gpu "${extra[@]}" -o "$dir" -y)
+    cmd=(cargo-zisk prove -e "$ELF" -i "$in" --asm --gpu -u "${extra[@]}" -o "$dir")
     if [ "$MODE" = 8gpu-mpi4 ]; then
       t=$(( $(nproc) / 4 ))
       cmd=(mpirun --allow-run-as-root --bind-to none -np 4 -x OMP_NUM_THREADS=$t -x RAYON_NUM_THREADS=$t
