@@ -5,12 +5,14 @@ set -euo pipefail
 # ZisK needs unlimited locked memory.
 ulimit -l unlimited || echo "WARNING: cannot raise memlock (now $(ulimit -l)); ZisK may fail"
 cd "$WORK"
-curl -sSf https://raw.githubusercontent.com/0xPolygonHermez/zisk/main/ziskup/install.sh -o ziskup.sh
-bash ziskup.sh --version "$ZISK_VERSION" --provingkey 2>&1 | tail -20 || bash ziskup.sh -v "$ZISK_VERSION" --provingkey
 export PATH="$HOME/.zisk/bin:$PATH"
+if ! cargo-zisk --version 2>/dev/null | grep -q "$ZISK_VERSION"; then
+  curl -sSf https://raw.githubusercontent.com/0xPolygonHermez/zisk/main/ziskup/install.sh -o ziskup.sh
+  bash ziskup.sh --version "$ZISK_VERSION" --provingkey 2>&1 | tail -20
+fi
 cargo-zisk --version
 [ -d zisk-eth-client ] || git clone https://github.com/0xPolygonHermez/zisk-eth-client
-cd zisk-eth-client && git checkout -q "$ZISK_ETH_CLIENT_REV"
+cd zisk-eth-client && git checkout -q "$ZISK_ETH_CLIENT_REV" && git submodule update --init --recursive
 cargo build --release --bin input-gen 2>&1 | tail -3
 for g in stateless-validator-reth stateless-validator-ethrex; do
   (cd bin/guests/$g && cargo-zisk build --release 2>&1 | tail -3)
