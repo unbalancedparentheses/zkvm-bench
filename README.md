@@ -1,6 +1,6 @@
 # zkvm-bench
 
-Reproducible benchmark of three RISC-V (RV64) zkVMs proving fresh Ethereum
+Reproducible benchmark of three RISC-V (RV64) zkVMs proving Ethereum
 mainnet blocks on RTX 5090s, with 1, 2 and 8 GPUs:
 
 | zkVM | Version | Guest(s) | Final proof |
@@ -24,8 +24,8 @@ Work in progress. The running log is [LOG.md](LOG.md).
   - ZisK: `cargo-zisk prove --asm --gpu` (one process uses every visible GPU);
     8 GPUs also `mpirun -np 4` (2 GPUs per process), ZisK's own recommendation.
   - Pico: `single_node_mle.sh N`, `MLE_STEP=compress`.
-- **Same blocks.** Fresh mainnet blocks spread over gas used. Each prover gets
-  its inputs from the same RPC for the same block numbers.
+- **Same blocks, same witness.** 15 mainnet blocks (5–58 Mgas), every prover's input built from the
+  same real `debug_executionWitness` witness (see Inputs).
 - **What is timed:** from loaded input to the final proof, as each prover's own
   timer reports it. Setup, key loading and input fetching are excluded and
   logged separately. One untimed warm-up run first.
@@ -48,11 +48,18 @@ No guest runs on all three. Shared guests: ethrex (Lambda, ZisK) and reth (ZisK,
 
 ## Inputs
 
-Fresh mainnet blocks, fetched at the chain head. No free RPC serves `debug_executionWitness`, so
-`ethrex-replay` builds the witness from `eth_getProof` (drpc) and `inputs/witness_shim.py` serves it as
-`debug_executionWitness` to ZisK's `input-gen` and Pico's `rsp`: every prover proves the same witness.
-Block numbers and input hashes are in each results directory (`inputs.sha256`); the input files are
-published as a release asset of this repo, so the run can be repeated without an RPC.
+Fresh blocks were the plan, but they need `debug_executionWitness`, which no free RPC serves. Witnesses
+rebuilt from `eth_getProof` (ethrex-replay's fallback) lack the trie nodes that deletions need: Lambda,
+both ZisK guests and rsp all reject them (details in LOG.md). So the run uses the 15 mainnet blocks whose
+real witnesses ship with zisk-eth-client v0.14.0 (blocks 24626900–26235168, `blocks.tsv`):
+
+- `inputs/zisk_reth_witness.py` extracts each witness from ZisK's reth input file;
+- `inputs/witness_shim.py` serves it as `debug_executionWitness`, forwarding other calls to free RPCs;
+- ethrex-replay + lambda_vm's converter (Lambda), ZisK `input-gen -c ethrex`, and brevis rsp (Pico) build
+  their inputs from it; ZisK reth uses the original file. `inputs/from_zisk_samples.sh` does all of it.
+
+Input hashes are in each results directory (`inputs.sha256`). For fresh blocks or live mode, point the shim
+at a node that serves `debug_executionWitness` (own reth/ethrex node or a paid provider).
 
 ## Reproduce
 
@@ -62,7 +69,7 @@ published as a release asset of this repo, so the run can be repeated without an
 2. Copy this repo to the host and run, as root:
    `VAST_INSTANCE=<id> VAST_OFFER=<offer> VAST_MACHINE=<machine> run/all.sh 12 2`
    - setup: about 25 min (ZisK's proving key and constant trees are the longest part);
-   - inputs: about 20 min per block with up to 4 at once on the free RPC (rate-limited);
+   - inputs: `inputs/from_zisk_samples.sh`, a few minutes (then `INPUTS=/work/inputs-zs run/matrix.sh 1 "1 8 2"`);
    - proving matrix: about 1–1.5 h for 12 blocks.
    - cost at $7.47/h: about $25–35.
 3. Results land in `/work/results/<date>/`: `results.tsv` (every run), `results.md` (table and summary),
