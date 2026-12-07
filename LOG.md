@@ -50,3 +50,7 @@
 - Pico's `single_node_mle.sh` builds with `CARGO_BUILD_JOBS=8` by default; set to all cores.
 - Matrix started 20:20 UTC on the 8×5090 host, 1 run per block per configuration, every proof verified.
   First row: Lambda 1 GPU, block 24626900 (16 Mgas): 8.03 s, verified.
+- 20:30 UTC: ZisK prints `Proof generated in X s`; run/zisk.sh grepped `proving time`, and under `set -euo pipefail`
+  the failed grep ended the script after one block without writing a row. Fixed; restarted the queue as
+  ZisK 1 GPU (ethrex, reth) → Pico 1 GPU → matrix phases 8, 2. ZisK per block ≈ 25 s wall
+  (prove + verify + process start) once its ROM files exist (one-time ROM setup ≈ 2 min per ELF).
