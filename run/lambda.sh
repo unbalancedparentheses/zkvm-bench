@@ -58,6 +58,9 @@ prove_one_process() {  # $1 = visible cards, $2 = input
 prove_cluster() {  # $1 = coordinator cards, rest = worker card lists; then -- input
   local ccards=$1; shift; local workers=(); while [ "$1" != -- ]; do workers+=("$1"); shift; done; shift
   local in=$1 b; b=$(basename "$in" .bin)
+  # Run 1's PUBLISHED WALL counts from process start (incl. ~6 s pinning a 32 GB host pool, CUDA init):
+  # cluster processes stay up for at least 2 runs and the report takes the warm one.
+  local RUNS=$(( RUNS < 2 ? 2 : RUNS ))
   local topo; topo=$(topology "$ccards" "${workers[@]}")
   local proof=$OUT/proofs/lambda-$MODE-$b.proof log=$OUT/logs/lambda-$MODE-$b.log
   local pids=() i=0
