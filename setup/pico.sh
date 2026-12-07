@@ -14,4 +14,5 @@ cargo build --release --bin mle-single-node --features "bigint-rug tcmalloc mmap
 sha256sum perf/bench_data/rv64/reth-elf | tee "$WORK/pico-reth-elf.sha256"
 cd "$WORK"
 [ -d rsp ] || git clone -b "$PICO_RSP_BRANCH" https://github.com/brevis-network/rsp
-(cd rsp && git checkout -q "$PICO_RSP_REV" && cargo build --release --bin rsp --features execution-witness 2>&1 | tail -3)
+(cd rsp && git checkout -q "$PICO_RSP_REV" && cargo build --release --bin rsp --features execution-witness 2>&1 | tail -3 \
+  && cargo build --release --bin rsp --target-dir target-proofs 2>&1 | tail -3)   # eth_getProof mode, fallback

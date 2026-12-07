@@ -31,9 +31,17 @@ convert_one() {
      mv ${cl}-inputs/*_${b}_*.bin $D/zisk-$cl/$b.bin && cd .. && rm -rf tmp-$cl-$b) \
       && echo "$b zisk-$cl ok" || echo "$b zisk-$cl FAILED"
   done
-  (cd $WORK/rsp && ./target/release/rsp --block-number $b --rpc-url $SHIM --cache-dir $D/rsp-cache \
-     > $D/logs/pico_$b.log 2>&1 && cp $D/rsp-cache/input/1/$b.bin $D/pico/$b.bin) \
-    && echo "$b pico ok" || echo "$b pico FAILED"
+  # Pico: the shared witness first; if rsp's host check refuses it (eth_getProof witnesses can lack the trie
+  # nodes a deletion needs), rsp's own eth_getProof mode, which resolves those nodes itself.
+  if (cd $WORK/rsp && ./target/release/rsp --block-number $b --rpc-url $SHIM --cache-dir $D/rsp-cache \
+       > $D/logs/pico_$b.log 2>&1 && cp $D/rsp-cache/input/1/$b.bin $D/pico/$b.bin); then
+    echo "$b pico ok (shared witness)"
+  elif (cd $WORK/rsp && ./target-proofs/release/rsp --block-number $b --rpc-url $SHIM --cache-dir $D/rsp-cache-proofs \
+       > $D/logs/pico_proofs_$b.log 2>&1 && cp $D/rsp-cache-proofs/input/1/$b.bin $D/pico/$b.bin); then
+    echo "$b pico ok (rsp eth_getProof witness)"
+  else
+    echo "$b pico FAILED"
+  fi
 }
 
 fetch_one() {
