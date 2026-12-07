@@ -70,3 +70,9 @@
   2026-11-23, v3.2.0) likely predates a chain-config change those blocks need. Fix to try after the matrix
   (compiling now would perturb the timed runs): build the guest from rsp `pico-rv64` at PICO_RSP_REV,
   regenerate the AOT crates, rerun those 3 blocks.
+- 21:31 UTC: Lambda 8-GPU 1×8 cluster, cold single runs: 24.2 s (16 Mgas) and 25.7 s (49 Mgas), slower than
+  1 GPU. Cause: run 1's `PUBLISHED WALL` counts from process start; the coordinator's own timeline shows
+  ~9 s before `attempt-start` (pinning a 32 GB host pool alone: 6.3 s) and PUBLISHED at t=16.3 s for the
+  49 Mgas block (1 GPU: 19.1 s). In it, the 8 workers finish the base in ~1.6 s; the rest is the coordinator's
+  recursion levels on its single card. Cluster modes now run every block twice in the same processes and
+  record the warm run (cold attempt logs in `logs/lambda-8gpu-cold-attempt/`). Restarted phases 8, 2.
