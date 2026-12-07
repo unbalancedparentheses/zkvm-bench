@@ -6,7 +6,7 @@
 set -uo pipefail
 here=$(cd "$(dirname "$0")/.." && pwd); . "$here/versions.env"
 RUNS=$1; PHASES=${2:-1 8 2}
-I=$WORK/inputs
+I=${INPUTS:-$WORK/inputs}
 lam=$(ls "$I"/lambda/*.bin 2>/dev/null); zr=$(ls "$I"/zisk-reth/*.bin 2>/dev/null); ze=$(ls "$I"/zisk-ethrex/*.bin 2>/dev/null)
 for p in $PHASES; do
   case $p in

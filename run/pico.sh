@@ -16,7 +16,7 @@ TSV=$OUT/results.tsv
 [ -f "$TSV" ] || printf 'prover\tmode\tguest\tblock\trun\tseconds\tproof_bytes\tverified\tnote\n' > "$TSV"
 cd "$WORK/pico"; ulimit -n "$(ulimit -Hn)"
 export CUDA_ARCH=120 CUDAHOSTCXX=/usr/bin/g++-11 LD_LIBRARY_PATH=$PWD:${LD_LIBRARY_PATH:-}
-export CUDA_VISIBLE_DEVICES=$(seq -s, 0 $((NGPU - 1)))
+export CUDA_VISIBLE_DEVICES=$(seq -s, 0 $((NGPU - 1))) CARGO_BUILD_JOBS=$(nproc)   # the script defaults to 8 jobs
 mode=${NGPU}gpu
 for f in "$IN"/*.bin; do
   b=$(basename "$f" .bin)
