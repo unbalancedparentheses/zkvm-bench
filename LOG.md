@@ -1,0 +1,13 @@
+# Log
+
+## 2026-12-07
+
+- Picked competitors: ZisK v1.4.0-alpha and Pico v3.2.0. Airbender dropped (rv32, 80/100-bit security).
+- Lambda modes read from the `noepoch/whir` source: two-card split is the default with 2 visible GPUs
+  (`LAMBDA_VM_TWO_CARD_SPLIT`/`_LEVELS=auto`, since 2026-11-25); cluster supports up to 8 TCP workers,
+  tested up to 3, cut weights fitted on two-machine runs only. Cluster timing line:
+  `CLUSTER PROVE RUN n PUBLISHED WALL <s>` (before the post-publish check).
+- Final 8×5090 host candidate: Vast offer 64197089, 2× AMD EPYC 9755 (Zen 5), 1.1 TB RAM, PCIe 5 x16, $8.54/h.
+- Free RPCs probed: none serve `debug_executionWitness`; flashbots and drpc serve `eth_getProof` on recent blocks.
+- Rented smoke-test host: Vast offer 64481099 (1×5090, EPYC 7742, 252 GB), $0.92/h, image
+  `nvidia/cuda:12.9.1-devel-ubuntu22.04`, to debug installs before renting the 8-GPU host.
