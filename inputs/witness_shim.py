@@ -16,6 +16,9 @@ DIR holds ethrex-replay cache files (cache_<network>_<block>.json, one block eac
 
 import argparse
 import json
+import random
+import time
+import urllib.error
 import re
 import sys
 import urllib.request
@@ -54,11 +57,23 @@ class Shim(BaseHTTPRequestHandler):
         return self.witness_cache[number]
 
     def forward(self, body):
-        req = urllib.request.Request(
-            self.upstream, data=body, headers={"content-type": "application/json", "user-agent": "curl/8.5.0"}
-        )
-        with urllib.request.urlopen(req, timeout=120) as r:
-            return r.read()
+        # Free tiers rate-limit (429) and hiccup (5xx): back off and retry.
+        delay = 0.5
+        for attempt in range(12):
+            req = urllib.request.Request(
+                self.upstream, data=body, headers={"content-type": "application/json", "user-agent": "curl/8.5.0"}
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=120) as r:
+                    return r.read()
+            except urllib.error.HTTPError as e:
+                if e.code != 429 and e.code < 500 or attempt == 11:
+                    raise
+            except (urllib.error.URLError, TimeoutError):
+                if attempt == 11:
+                    raise
+            time.sleep(delay + random.random() * delay)
+            delay = min(delay * 2, 8)
 
     def answer(self, call):
         method, params = call.get("method"), call.get("params") or []

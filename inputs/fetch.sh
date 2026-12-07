@@ -1,45 +1,60 @@
 #!/usr/bin/env bash
-# Fetch N fresh consecutive mainnet blocks and build every prover's input from one witness.
-#   inputs/fetch.sh N            (on the rented host, after setup/*.sh)
-# Each block must be fetched within ~25 min of being mined: the free RPC is not an archive node.
-# Steps per block:
-#   1. ethrex-replay block N: witness from eth_getProof, executes it natively (state root checked), writes the cache
-#   2. Lambda input:  ethrex-block-converter cache -> lambda/<N>.bin
-#   3. ZisK inputs:   input-gen (ethrex, reth) against the witness shim
-#   4. Pico input:    rsp against the witness shim
-set -euo pipefail
-. "$(dirname "$0")/../versions.env"; . "$HOME/.cargo/env"
-N=${1:-30}
+# Fetch N fresh mainnet blocks and build every prover's input from one witness per block.
+#   inputs/fetch.sh N [WORKERS]      (on the rented host, after setup/*.sh)
+# Rolling: at most WORKERS fetches at once (free RPC rate limit), each new one takes the chain head at its start,
+# so every block is fetched while the upstream full node still has its state (~128 blocks, ~25 min).
+# Per block:
+#   1. ethrex-replay block B (through the shim, which makes it fall back to eth_getProof on the free RPC);
+#      it also executes the block natively and checks the state root
+#   2. Lambda input:  ethrex-block-converter cache -> lambda/B.bin
+#   3. ZisK inputs:   input-gen -c ethrex|reth against the shim (same witness)
+#   4. Pico input:    rsp --features execution-witness against the shim (same witness)
+set -uo pipefail
+here=$(cd "$(dirname "$0")/.." && pwd); . "$here/versions.env"; . "$HOME/.cargo/env"
+N=${1:-12}; WORKERS=${2:-4}
 D=$WORK/inputs; mkdir -p $D/{caches,lambda,zisk-ethrex,zisk-reth,pico,logs}
+SHIM=http://127.0.0.1:18545
 rpc() { curl -s -m 20 -X POST -H 'content-type: application/json' --data "$1" "$RPC_UPSTREAM"; }
-head=$(rpc '{"jsonrpc":"2.0","id":1,"method":"eth_blockNumber","params":[]}' | jq -r .result)
-first=$(( head - 2 ))
-echo "fetching $N blocks from $first down" | tee -a $D/logs/fetch.log
-python3 -I "$(dirname "$0")/witness_shim.py" --caches $D/caches --upstream "$RPC_UPSTREAM" --port 18545 \
-  2>>$D/logs/shim.log & SHIM=$!; trap 'kill $SHIM' EXIT
-# All N fetches start at once: each is latency-bound (~6 calls/s, ~15-20 min for a full block) and must end
-# before the upstream full node prunes the block's state (~128 blocks, ~25 min).
+if ! curl -s -m 2 -X POST -H 'content-type: application/json' --data '{"jsonrpc":"2.0","id":1,"method":"eth_chainId","params":[]}' $SHIM | grep -q result; then
+  nohup python3 -I "$here/inputs/witness_shim.py" --caches $D/caches --upstream "$RPC_UPSTREAM" --port 18545 \
+    >/dev/null 2>>$D/logs/shim.log &
+  sleep 2
+fi
+
+convert_one() {
+  b=$1; c=$D/caches/cache_mainnet_$b.json
+  $WORK/lambda_vm/tooling/ethrex-block-converter/target/release/ethrex-block-converter "$c" $D/lambda/$b.bin \
+    > $D/logs/convert_$b.log 2>&1 && echo "$b lambda ok" || echo "$b lambda FAILED"
+  for cl in ethrex reth; do
+    (cd $WORK/zisk-eth-client && mkdir -p tmp-$cl-$b && cd tmp-$cl-$b && \
+     ../target/release/input-gen -c $cl rpc -u $SHIM -b $b > $D/logs/zisk_${cl}_$b.log 2>&1 && \
+     mv ${cl}-inputs/*_${b}_*.bin $D/zisk-$cl/$b.bin && cd .. && rm -rf tmp-$cl-$b) \
+      && echo "$b zisk-$cl ok" || echo "$b zisk-$cl FAILED"
+  done
+  (cd $WORK/rsp && ./target/release/rsp --block-number $b --rpc-url $SHIM --cache-dir $D/rsp-cache \
+     > $D/logs/pico_$b.log 2>&1 && cp $D/rsp-cache/input/1/$b.bin $D/pico/$b.bin) \
+    && echo "$b pico ok" || echo "$b pico FAILED"
+}
+
 fetch_one() {
   b=$1; t0=$(date +%s)
   if REPLAY_RPC_RPS=${REPLAY_RPC_RPS:-20} $WORK/ethrex-replay/target/release/ethrex-replay block $b \
-       --rpc-url http://127.0.0.1:18545 --cache-dir $D/caches --cache-level on --no-zkvm \
-       > $D/logs/replay_$b.log 2>&1; then
+       --rpc-url $SHIM --cache-dir $D/caches --cache-level on --no-zkvm > $D/logs/replay_$b.log 2>&1 \
+     && [ -f $D/caches/cache_mainnet_$b.json ]; then
     echo "$b witness $(( $(date +%s) - t0 ))s"
+    convert_one $b
   else
-    echo "$b replay FAILED after $(( $(date +%s) - t0 ))s: $(grep -v '^\s*$' $D/logs/replay_$b.log | tail -1)"
+    echo "$b replay FAILED after $(( $(date +%s) - t0 ))s: $(grep -v '^\s*$' $D/logs/replay_$b.log | grep -v Location | tail -1 | cut -c1-200)"
   fi
 }
-for i in $(seq 0 $((N - 1))); do fetch_one $(( first - i )) & done 2>&1 | tee -a $D/logs/fetch.log
+
+launched=0; last=0
+while [ $launched -lt $N ]; do
+  while [ "$(jobs -rp | wc -l)" -ge "$WORKERS" ]; do sleep 5; done
+  head=$(( $(rpc '{"jsonrpc":"2.0","id":1,"method":"eth_blockNumber","params":[]}' | jq -r .result) ))
+  b=$(( head - 2 )); [ $b -le $last ] && { sleep 6; continue; }
+  last=$b; launched=$((launched + 1))
+  echo "launch $launched/$N block $b (head $head)"
+  fetch_one $b &
+done 2>&1 | tee -a $D/logs/fetch.log
 wait
-# Conversions read only the caches; done after the time-critical fetches.
-for c in $D/caches/cache_mainnet_*.json; do
-  b=$(basename $c .json); b=${b##*_}
-  $WORK/lambda_vm/tooling/ethrex-block-converter/target/release/ethrex-block-converter "$c" $D/lambda/$b.bin \
-    > $D/logs/convert_$b.log 2>&1 && echo "$b lambda ok" || echo "$b lambda FAILED"
-  (cd $WORK/zisk-eth-client && for cl in ethrex reth; do
-     ./target/release/input-gen -c $cl rpc -u http://127.0.0.1:18545 -b $b > $D/logs/zisk_${cl}_$b.log 2>&1 \
-       && mv ${cl}-inputs/*_${b}_*.bin $D/zisk-$cl/ && echo "$b zisk-$cl ok" || echo "$b zisk-$cl FAILED"
-   done)
-  (cd $WORK/rsp && ./target/release/rsp --block-number $b --rpc-url http://127.0.0.1:18545 --cache-dir $D/pico \
-     > $D/logs/pico_$b.log 2>&1 && echo "$b pico ok" || echo "$b pico FAILED")
-done | tee -a $D/logs/fetch.log
