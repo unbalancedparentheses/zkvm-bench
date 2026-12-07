@@ -11,3 +11,7 @@
 - Free RPCs probed: none serve `debug_executionWitness`; flashbots and drpc serve `eth_getProof` on recent blocks.
 - Rented smoke-test host: Vast offer 64481099 (1×5090, EPYC 7742, 252 GB), $0.92/h, image
   `nvidia/cuda:12.9.1-devel-ubuntu22.04`, to debug installs before renting the 8-GPU host.
+- Inputs: no public provider serves `debug_executionWitness` (lambda_vm's converter README: Alchemy and Infura
+  don't either). ethrex-replay builds the same `RpcExecutionWitness` from `eth_getProof` on a free RPC.
+  `inputs/witness_shim.py` serves `debug_executionWitness` from those caches and forwards everything else, so
+  ZisK's input-gen and Pico's rsp read the same witness bytes as Lambda's converter.
