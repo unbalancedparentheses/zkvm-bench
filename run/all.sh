@@ -15,4 +15,5 @@ export OUT=$WORK/results/$(date -u +%Y%m%d-%H%M); mkdir -p "$OUT"
 bash "$here/run/hwsnap.sh" "$OUT"
 sha256sum "$WORK"/inputs/{lambda,zisk-ethrex,zisk-reth,pico}/* > "$OUT/inputs.sha256" 2>/dev/null || true
 bash "$here/run/matrix.sh" "$RUNS"
+python3 -I "$here/run/fill_zisk_times.py" "$OUT"
 python3 -I "$here/run/report.py" "$OUT"

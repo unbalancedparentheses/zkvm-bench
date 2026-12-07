@@ -40,7 +40,7 @@ for in in "$@"; do
            -x ZISK_RANDOM_SEED=42 "${cmd[@]}")
     fi
     if CUDA_VISIBLE_DEVICES=$cards "${cmd[@]}" > "$log" 2>&1; then
-      s=$(grep -oiP 'proving time[^0-9]*\K[0-9.]+' "$log" | tail -1)
+      s=$(grep -oP 'Proof generated in \K[0-9.]+(?=s)' "$log" | tail -1)
       p=$dir/proof.bin; [ -f "$p" ] || p=
       v=no; [ -n "$p" ] && cargo-zisk verify -p "$p" >> "$log" 2>&1 && v=yes
       record zisk "$MODE" "$GUEST" "$b" "$r" "${s:-NA}" "$( [ -n "$p" ] && stat -c%s "$p" || echo NA)" "$v" "${ZISK_PROOF:-final}"
