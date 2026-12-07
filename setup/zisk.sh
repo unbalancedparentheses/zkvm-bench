@@ -4,7 +4,7 @@ set -euo pipefail
 . "$(dirname "$0")/../versions.env"; . "$HOME/.cargo/env"
 # ZisK needs unlimited locked memory.
 ulimit -l unlimited || echo "WARNING: cannot raise memlock (now $(ulimit -l)); ZisK may fail"
-cd "$WORK"
+cd "$WORK"; ulimit -n "$(ulimit -Hn)"
 export PATH="$HOME/.zisk/bin:$PATH"
 if ! cargo-zisk --version 2>/dev/null | grep -q "$ZISK_VERSION"; then
   curl -sSf https://raw.githubusercontent.com/0xPolygonHermez/zisk/main/ziskup/install.sh -o ziskup.sh

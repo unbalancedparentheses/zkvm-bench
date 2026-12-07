@@ -2,7 +2,7 @@
 # Lambda VM: CUDA CLI and the ethrex guest ELF, at the pinned commit.
 set -euo pipefail
 . "$(dirname "$0")/../versions.env"; . "$HOME/.cargo/env"
-cd "$WORK"
+cd "$WORK"; ulimit -n "$(ulimit -Hn)"
 [ -d lambda_vm ] || git clone "$LAMBDA_REPO" lambda_vm
 cd lambda_vm && git fetch -q origin "$LAMBDA_REV" && git checkout -q "$LAMBDA_REV"
 rustup toolchain install nightly-2026-02-01 --component rust-src --profile minimal
