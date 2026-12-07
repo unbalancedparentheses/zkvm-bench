@@ -64,3 +64,9 @@
 - 20:59–21:23 UTC lost: `pkill -f "^tmux new -d -s calib"` meant for a stale client matched the tmux *server*
   (it keeps the first client's command line), which killed the matrix session. Restarted from the same point
   (Pico 1 GPU resident, then phases 8, 2). Lesson: stop sessions with `tmux kill-session`, never by pattern.
+- Pico 1 GPU (resident): 12/15 verified. Blocks 26235156/26235159/26235168 fail: the guest exits with code 1
+  (`snapshot pipeline failed: AbnormalTermination { reason: Exit, exit_code: 1 }`) though rsp's host
+  execution of the same input passes. Pico's bundled `perf/bench_data/rv64/reth-elf` (last changed
+  2026-11-23, v3.2.0) likely predates a chain-config change those blocks need. Fix to try after the matrix
+  (compiling now would perturb the timed runs): build the guest from rsp `pico-rv64` at PICO_RSP_REV,
+  regenerate the AOT crates, rerun those 3 blocks.
