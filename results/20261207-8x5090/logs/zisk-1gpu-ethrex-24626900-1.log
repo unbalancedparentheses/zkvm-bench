@@ -1,0 +1,127 @@
+
+[38;2;10;191;131m   ZisK zkVM 1.4.0-alpha[0m
+      System Ubuntu 6.8.0-149-generic (Linux (Ubuntu 22.04))
+    Hostname ec3ea2b0eb00
+     Command EMBEDDED Prove
+         Elf /work/zisk-eth-client/bin/guests/stateless-validator-ethrex/target/elf/riscv64ima-zisk-zkvm-elf/release/zec-ethrex
+       Input /work/inputs-zs/zisk-ethrex/24626900.bin
+
+2026-12-07T20:30:51.015954Z INFO: Creating proof context
+2026-12-07T20:30:51.016256Z INFO: Using hash function: blake3
+2026-12-07T20:30:51.037040Z INFO: >>> INITIALIZING_PROOFMAN
+2026-12-07T20:30:51.140687Z INFO: Sharing GPU const pols: 35 basic airs reuse another air's fixed columns, saving 968 MB
+2026-12-07T20:30:53.811022Z INFO: >>> FITTING_VIRTUAL_TABLES
+2026-12-07T20:30:55.412085Z INFO: Virtual tables: 24/27 prover-owned in 1359 ms -- 8 range, 16 exact map (338 MB); 3 left to the std
+2026-12-07T20:30:55.444738Z INFO: <<< FITTING_VIRTUAL_TABLES (1633ms)
+[INFO] PilStark: GPU assignment: node_rank=0 numa=0 GPUs=[0(numa3)]
+[ALARM]: GPU NUMA affinity: node_rank=0 on NUMA 0 got 0/1 NUMA-local GPUs: [0(numa3)]
+[INFO] PilStark: Process rank 0 - GPU 0 [0/1]: 30.797668 GB free / 31.417053 GB total
+[INFO] PilStark: Process rank 0: Using minimum memory across 1 GPUs: 30.797668 GB
+[INFO] PilStark: Minimum free memory available for GPU usage: 30.797668 GB
+2026-12-07T20:30:55.947467Z INFO: Max prover buffer size: 20.08 GB
+2026-12-07T20:30:55.947481Z INFO: Max prover recursive buffer size: 16.09 GB
+2026-12-07T20:30:55.947491Z INFO: Max prover recursive1/recursive2 buffer size: 7.17 GB (recursive2 map 7.10 GB + compact witness tail 72.00 MB)
+2026-12-07T20:30:55.947513Z INFO: Reserving 1.50 GB of GPU memory for other device consumers
+2026-12-07T20:30:55.947517Z INFO: Buffer plan: basic fixed resident, 6 prefetch units (2.62 GB), 10 const cache LRU slots, finals pinned, 23.64 GB left for the streams
+2026-12-07T20:30:55.947525Z INFO: Phase A alias not available: the stream (23.64 GB) does not hold the recursive class (7.17 GB) beside the largest basic (20.08 GB)
+2026-12-07T20:30:55.947531Z INFO: Using 1 streams per GPU for basic proofs (1 x 23.64 GB) and 2 phase-B streams over the basic stream's halves (11.82 GB each, recursion + basics that fit). Using 2.36 GB for fixed pols, 216.37 KB unused
+[INFO] PilStark: Memory allocation per GPU:
+[INFO] PilStark:   - Constant polynomials: 1.186525 GB
+[INFO] PilStark:   - Constant polynomials aggregation: 1.171879 GB
+[INFO] PilStark:   - Snark floor padding: 0.000000 GB
+[INFO] PilStark:   - Prefetch region: 2.625000 GB
+[INFO] PilStark:   - Late region: 0.674410 GB
+[INFO] PilStark:   - Auxiliary trace (1 streams): 23.638672 GB [1 x 23.638672 GB]
+[INFO] PilStark:   - Auxiliary trace recursive (2 streams): 0.000000 GB (phase B: aliased over the basic stream)
+[INFO] PilStark:   - Unified buffer per GPU: 29.296879 GB
+[INFO] PilStark:   - Pinned host memory per GPU: 0.041770 GB
+[INFO] PilStark: GPU 0: Available memory: 30.791809 GB / 31.417053 GB
+[INFO] PilStark: GPU 0: Allocated 29.296879 GB unified (const pols and floor padding included)
+[INFO] PilStark: GPU 0: CUDA graph budget 512 MB (headroom 1536 MB, min headroom 1024 MB)
+[INFO] PilStark: Unified buffer carve (GB): basic 0 | late 1.186525 | prefetch 1.860934 | aux/slots 4.486328 | mops 9.425781 | agg 28.125000 | end 29.296879
+[INFO] PilStark: All GPU memory allocations successful
+[INFO] PilStark: Prefetch zone armed (2688 MB of 2688 MB region): 6 units x 448 MB, up to 2 per witness, on each of 1 GPUs
+2026-12-07T20:30:56.016130Z INFO: GPU witness kernels registered: 1
+[INFO] PilStark: Streaming-commit slots: 2 per GPU x 2529 MB (derived), floor at 4.486328 GB (overlapping 1 basic + 1 recursive streams on each GPU; the layout is the same on all)
+2026-12-07T20:30:57.077491Z INFO: >>> LOADING_FIXED_POLS
+[INFO] PilStark: Const slot cache: 10 LRU slots (100 MB + 9 x 100 MB)
+2026-12-07T20:31:00.747501Z INFO: <<< LOADING_FIXED_POLS (3670ms)
+2026-12-07T20:31:00.747528Z INFO: <<< INITIALIZING_PROOFMAN (9710ms)
+2026-12-07T20:31:00.747534Z INFO: >>> INIT_PROOFMAN
+2026-12-07T20:31:00.747572Z INFO: <<< INIT_PROOFMAN (0ms)
+2026-12-07T20:31:00.747621Z INFO: GPU witness airs: 1 (0:36); host trace pool sized to 896.00 MB without them
+2026-12-07T20:31:01.161173Z INFO: MemoryHandler::Total memory for basic traces: 7.00 GB
+2026-12-07T20:31:01.165167Z INFO: Node has 192 cores
+2026-12-07T20:31:01.168985Z INFO: Using 192 threads based on physical cores per process, considering there are 1 processes per node
+2026-12-07T20:31:01.233245Z INFO: MemoryHandlerRecursive::Total memory for recursive traces: 432.00 MB = 6 x trace 72.00 MB
+2026-12-07T20:31:01.233306Z INFO: SignalValuesPool: 2 x 193.72 MB = 387.44 MB
+2026-12-07T20:31:01.233312Z INFO: MemoryHandlerRecursive::circom solve threads per recursive witness: 32 (192 for outer aggregation)
+2026-12-07T20:31:01.252142Z INFO: Using 8 threads per witness computation
+2026-12-07T20:31:01.609935Z INFO: >>> WARMING_UP_PROOFMAN
+[INFO] PilStark: Multiplicity coverage: 24/27 tables prover-owned across 2 airs; remaining: 5010(h=3576479) 5011(h=18643810) 5012(h=2945535)
+[INFO] PilStark: Multiplicity: 690 MB GPU-resident on gpu 0
+[INFO] PilStark: Late region gpu 0: 690 MB used of the planned 690 MB
+2026-12-07T20:31:01.675251Z INFO: Virtual tables: air(s) [(0, 54)] are produced and committed on the device
+2026-12-07T20:31:01.696418Z INFO: <<< WARMING_UP_PROOFMAN (86ms)
+2026-12-07T20:31:02.486634Z INFO: >>> STARTING_ASM_MICROSERVICES
+[mops] arena 19148 MB: fixed 2368 MB, 14219 MB shared by the ops pool and the retained RAM accesses
+[mops-pool] enabled (4 stream workers, device 0)
+2026-12-07T20:31:04.855934Z INFO: [gpu] GpuCountAndPlan set up (borrowed 18.699 GB)
+2026-12-07T20:31:04.858801Z INFO: <<< STARTING_ASM_MICROSERVICES (2372ms)
+2026-12-07T20:31:04.880012Z INFO: >>> REGISTERING_PROGRAM
+2026-12-07T20:31:04.984320Z INFO: Main indexed packing: compact rows + 836132-entry instruction table (46.8 MB)
+2026-12-07T20:31:04.990070Z INFO: Initializing publics custom_commits
+2026-12-07T20:31:05.059986Z INFO: <<< REGISTERING_PROGRAM (179ms)
+2026-12-07T20:31:05.102354Z INFO: >>> EXECUTE
+2026-12-07T20:31:05.144518Z INFO: >>> COMPUTE_MINIMAL_TRACE
+2026-12-07T20:31:05.144566Z INFO: Random seed: de1e49df5d1e5e73d3bb5ac6ef6352fab87a2d9550cc1d15e7b0078590702438
+2026-12-07T20:31:05.409966Z INFO: First GPU contribution queued
+2026-12-07T20:31:05.570282Z INFO: ··· Assembly execution speed: 195MHz (415.600186ms)
+2026-12-07T20:31:05.575200Z INFO: <<< COMPUTE_MINIMAL_TRACE (430ms)
+2026-12-07T20:31:05.575248Z INFO: >>> PLAN_SECONDARY
+2026-12-07T20:31:05.576823Z INFO: <<< PLAN_SECONDARY (1ms)
+2026-12-07T20:31:05.577049Z INFO: >>> WAIT_PLAN_MEM_CPP
+2026-12-07T20:31:05.724550Z INFO: BinaryAddHi inputs: 8388608 | flatten 39.3ms of 5ms total (714.7%)
+2026-12-07T20:31:05.755435Z INFO: >>> GPU_MOPS_TIME
+2026-12-07T20:31:05.902480Z INFO: <<< GPU_MOPS_TIME (147ms)
+2026-12-07T20:31:05.904696Z INFO: >>> COLLECT_MEM_PLANS
+2026-12-07T20:31:05.913044Z INFO: <<< COLLECT_MEM_PLANS (8ms)
+2026-12-07T20:31:05.913457Z INFO: <<< WAIT_PLAN_MEM_CPP (336ms)
+2026-12-07T20:31:05.913528Z INFO: >>> GPU_MEM_WITNESS_PREPARE
+2026-12-07T20:31:05.919991Z INFO: <<< GPU_MEM_WITNESS_PREPARE (6ms)
+2026-12-07T20:31:05.920013Z INFO: [gpu] memory witness on the device: 6 owned instances, preparing
+2026-12-07T20:31:05.920027Z INFO: GPU mops used 3.68 GB of 18.70 GB (window from 9.43 GB)
+2026-12-07T20:31:05.937369Z INFO: --- PROOF INSTANCES SUMMARY ---
+2026-12-07T20:31:05.937411Z INFO: Zisk | Arith: 1 | ArithEqLarge: 1 | BinaryAddHi: 1 | BinaryExtension: 1 | BinaryHuge: 1 | Dma: 1 | Dma64Aligned: 1 | DmaPrePost: 1 | DmaUnaligned: 3 | InputData: 1 | Keccakf: 2 | Main: 5 | Mem: 2 | MemAlignByteLarge: 1 | MemAlignLarge: 1 | Rom: 1 | RomData: 1 | VirtualTableZisk0: 1 | VirtualTableZisk1: 1 | Total global instances: 27
+2026-12-07T20:31:05.937421Z INFO: --------------------------------
+2026-12-07T20:31:05.937461Z INFO: <<< EXECUTE (835ms)
+2026-12-07T20:31:05.937487Z INFO: >>> CALCULATING_CONTRIBUTIONS
+mem_fill: 6 of 6 instances staged (1920 MB), 1994 MB kept for the largest fill; retained 58857401 RAM + 2333347 ROM/input accesses (1167 MB), 7313729 MemAlign records of 67108864 (278 MB), ops pool 233 MB
+2026-12-07T20:31:06.293220Z INFO: FROPS multiplicity published from the assembly (23353078 rows); the collectors do not accumulate it
+2026-12-07T20:31:06.322665Z INFO: Streaming slots: 27 of 27 contributions committed on a slot (tables included)
+2026-12-07T20:31:06.322733Z INFO: <<< CALCULATING_CONTRIBUTIONS (385ms)
+2026-12-07T20:31:06.322854Z INFO: ··· Global challenge: [12428839302042764196, 12940307360835174003, 7994408525153247252]
+2026-12-07T20:31:06.322903Z INFO: >>> GENERATING_PROOFS
+2026-12-07T20:31:06.322911Z INFO: >>> GENERATING_INNER_PROOFS
+2026-12-07T20:31:06.322921Z INFO: ··· Witness reuse: 16 traces reclaimed, 16 re-armed for the proofs phase, 1 duplicate dispatches refused, 0 recomputed over a live trace
+2026-12-07T20:31:07.374573Z INFO: BinaryAddHi inputs: 8388608 | flatten 53.5ms of 4ms total (1344.6%)
+2026-12-07T20:31:09.771845Z INFO: Phase B requested: every phase-A-only instance completed (rc=0)
+[INFO] PilStark: Phase B open: recursion and the remaining basics continue on the two halves
+2026-12-07T20:31:12.754849Z INFO: <<< GENERATING_INNER_PROOFS (6431ms)
+2026-12-07T20:31:12.756682Z INFO: >>> GENERATE_VADCOP_FINAL_PROOF
+2026-12-07T20:31:12.903258Z INFO: <<< GENERATE_VADCOP_FINAL_PROOF (146ms)
+2026-12-07T20:31:12.904292Z INFO: --- PROVE SUMMARY -------------
+2026-12-07T20:31:12.904302Z INFO: Proof generated in 7.843s, steps: 80999465
+2026-12-07T20:31:12.904307Z INFO: Random seed: de1e49df5d1e5e73d3bb5ac6ef6352fab87a2d9550cc1d15e7b0078590702438
+2026-12-07T20:31:12.904311Z INFO: Proof saved to /work/results/20261207-2020/proofs/zisk-1gpu-ethrex-24626900/proof.bin
+[INFO] PilStark: const slot cache (gpu 0): 6 hits / 22 misses
+2026-12-07T20:31:15.252039Z INFO: >>> [0] Stopping ASM microservices.
+2026-12-07T20:31:15.252110Z INFO: Shutting down stdio service mo.
+2026-12-07T20:31:15.312743Z INFO: Shutting down stdio service mt.
+2026-12-07T20:31:15.351739Z INFO: Shutting down stdio service rh.
+2026-12-07T20:31:16.580987Z INFO:      Command ZiskVerify
+2026-12-07T20:31:16.581034Z INFO: 
+2026-12-07T20:31:16.584378Z INFO: ✓ STARK proof was verified
+2026-12-07T20:31:16.584391Z INFO: --- VERIFICATION SUMMARY ---
+2026-12-07T20:31:16.584395Z INFO:       time: 3 milliseconds
+2026-12-07T20:31:16.584398Z INFO: ----------------------------

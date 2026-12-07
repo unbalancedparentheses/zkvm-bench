@@ -1,0 +1,140 @@
++ [[ 1 =~ ^[0-9]+$ ]]
++ export PROVER_COUNT=1
++ PROVER_COUNT=1
++ shift
++ '[' -n 0 ']'
+++ tr , '\n'
+++ grep -c .
++ visible_gpus=1
++ '[' 1 -gt 0 ']'
++ '[' 1 -gt 1 ']'
++ echo '[single_node_mle] PROVER_COUNT=1 (visible GPUs: 1)'
+[single_node_mle] PROVER_COUNT=1 (visible GPUs: 1)
++ export 'RUSTFLAGS=-C target-cpu=native -C opt-level=3 -C codegen-units=1'
++ RUSTFLAGS='-C target-cpu=native -C opt-level=3 -C codegen-units=1'
++ export RUST_LOG=warn,bench=info,distributed_vm::mle=info,mle_soundness=info
++ RUST_LOG=warn,bench=info,distributed_vm::mle=info,mle_soundness=info
++ export RUST_BACKTRACE=1
++ RUST_BACKTRACE=1
++ export RUST_MIN_STACK=16777216
++ RUST_MIN_STACK=16777216
++ export CHUNK_SIZE=8388608
++ CHUNK_SIZE=8388608
++ export MLE_LOG_STACKED_HEIGHT=23
++ MLE_LOG_STACKED_HEIGHT=23
++ export RS_STREAM_BLOCKS=8
++ RS_STREAM_BLOCKS=8
++ export CHUNK_BATCH_SIZE=1
++ CHUNK_BATCH_SIZE=1
++ export MLE_HISTORY_SLOTS=16
++ MLE_HISTORY_SLOTS=16
++ export MEMORY_POOL_SIZE=16
++ MEMORY_POOL_SIZE=16
++ export MEMORY_RECYCLER_THREADS=4
++ MEMORY_RECYCLER_THREADS=4
++ export MLE_PREWARM=1
++ MLE_PREWARM=1
++ export MLE_HEAP_PREWARM_GB=6
++ MLE_HEAP_PREWARM_GB=6
++ export TCMALLOC_RELEASE_RATE=0
++ TCMALLOC_RELEASE_RATE=0
++ export NUM_THREADS=8
++ NUM_THREADS=8
++ export RAYON_NUM_THREADS=32
++ RAYON_NUM_THREADS=32
++ export PICO_GPU_MEM=5090
++ PICO_GPU_MEM=5090
++ export MEM_POOL_RESERVE_SIZE=28000000000
++ MEM_POOL_RESERVE_SIZE=28000000000
++ export G1_JIT=1
++ G1_JIT=1
++ export Z1_JIT=1
++ Z1_JIT=1
++ export G1_JIT_MAX_RULES=2000
++ G1_JIT_MAX_RULES=2000
++ export Z1_JIT_MAX_RULES=11000
++ Z1_JIT_MAX_RULES=11000
++ export Z1_JIT_SEG_RULES=400
++ Z1_JIT_SEG_RULES=400
++ export MLE_JIT_MAXRREG_Z1=128
++ MLE_JIT_MAXRREG_Z1=128
++ export MLE_JIT_CACHE_DIR=/root/.mle_jit_cache
++ MLE_JIT_CACHE_DIR=/root/.mle_jit_cache
++ export MLE_CONVERT_PREBUILD_PK=1
++ MLE_CONVERT_PREBUILD_PK=1
++ export MLE_COMBINE_OVERLAP_KEYGEN=1
++ MLE_COMBINE_OVERLAP_KEYGEN=1
++ ELF=reth
++ N=188
++ export MLE_STEP=compress
++ MLE_STEP=compress
++ '[' -z '' ']'
+++ dirname ./single_node_mle.sh
++ . ./detect_cuda.sh
++ pico_cuda_detect
++ case "${PICO_CUDA:-}" in
++ pico_cuda_nvcc
++ local dir
++ nvcc --version
++ return 0
++ nvidia-smi -L
++ grep -q '^GPU '
++ PICO_BACKEND=cuda
+++ pico_cuda_version
+++ nvcc --version
+++ sed -n 's/.*release \([0-9.]*\).*/\1/p'
++ echo 'pico: GPU build with CUDA 12.9 (PICO_CUDA=0 builds for CPU)'
+pico: GPU build with CUDA 12.9 (PICO_CUDA=0 builds for CPU)
++ '[' cuda = cuda ']'
++ FEATURES='bigint-rug tcmalloc mmap-memory aot-emulator cuda'
++ CARGO_BUILD_JOBS=192
++ cargo build --bin mle-single-node --release --features 'bigint-rug tcmalloc mmap-memory aot-emulator cuda'
+   Compiling cudart v0.1.0 (https://github.com/brevis-network/era-cuda.git?rev=4277a3558fce68b5ae48bc80055046bb1d0d6ed4#4277a355)
+warning: cuda-mle@3.2.0: /root/.cargo/git/checkouts/pico-gpu-0ac5165e67d5c1b9/ac963af/src/prover/ntt/rs_ntt_fastpath.cu(386): warning #20054-D: dynamic initialization is not supported for a function-scope static __shared__ variable within a __device__/__global__ function
+warning: cuda-mle@3.2.0:       __attribute__((shared)) fr_t tile[1024 * 9];
+warning: cuda-mle@3.2.0:                                    ^
+warning: cuda-mle@3.2.0: 
+warning: cuda-mle@3.2.0: Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+warning: cuda-mle@3.2.0: 
+   Compiling pico-vm v3.2.0 (/work/pico/vm)
+warning: pico-gpu-api@3.2.0: [CUDA Build] ========================================
+warning: pico-gpu-api@3.2.0: [CUDA Build] STARTING OPTIMIZED CUDA BUILD PROCESS
+warning: pico-gpu-api@3.2.0: [CUDA Build] ========================================
+warning: pico-gpu-api@3.2.0: [CUDA Build] === STEP 1: ENVIRONMENT SETUP ===
+warning: pico-gpu-api@3.2.0: [CUDA Build] Build output dir: /work/pico/target/release/build/pico-gpu-api/0a56bb594a4887ee/out
+warning: pico-gpu-api@3.2.0: [CUDA Build] CUDA source dir: /work/pico/gpu-api/cuda
+warning: pico-gpu-api@3.2.0: [CUDA Build] Target library: /work/pico/libgpu_api.so
+warning: pico-gpu-api@3.2.0: [CUDA Build] === STEP 2: COMPILER VERIFICATION ===
+warning: pico-gpu-api@3.2.0: [CUDA Build] NVCC compiler verified
+warning: pico-gpu-api@3.2.0: [CUDA Build] GPU target architectures: 120
+warning: pico-gpu-api@3.2.0: [CUDA Build] Added target: sm_120
+warning: pico-gpu-api@3.2.0: [CUDA Build] === STEP 3: SOURCE DISCOVERY ===
+warning: pico-gpu-api@3.2.0: [CUDA Build] Integrating pico-gpu dependency: /root/.cargo/git/checkouts/pico-gpu-0ac5165e67d5c1b9/ac963af
+warning: pico-gpu-api@3.2.0: [CUDA Build] Found 5 total source files
+warning: pico-gpu-api@3.2.0: [CUDA Build] Object directory: /work/pico/target/release/cuda-objs
+warning: pico-gpu-api@3.2.0: [CUDA Build] === STEP 5: FINGERPRINTED COMPILATION ===
+warning: pico-gpu-api@3.2.0: [CUDA Build] STEP 5.2: Scanning dependencies...
+warning: pico-gpu-api@3.2.0: [CUDA Build] Fingerprinted 5 sources in 1.2s
+warning: pico-gpu-api@3.2.0: [CUDA Build] All 5 objects current
+warning: pico-gpu-api@3.2.0: [CUDA Build] === STEP 6: LINKING ===
+warning: pico-gpu-api@3.2.0: [CUDA Build] STEP 6.2: Preparing link arguments...
+warning: pico-gpu-api@3.2.0: [CUDA Build] Link command: nvcc -I/root/.cargo/git/checkouts/pico-gpu-0ac5165e67d5c1b9/ac963af/src -ccbin=/usr/bin/g++-11 -std=c++17 -Xcompiler -fPIC -DFEATURE_KOALA_BEAR -DKOALA_BEAR_CANONICAL -DTAKE_RESPONSIBILITY_FOR_ERROR_MESSAGE --extended-lambda --ptxas-options=-v -shared -o /work/pico/libgpu_api.so -lnvrtc -lcuda /work/pico/target/release/cuda-objs/chips_group1.o /work/pico/target/release/cuda-objs/chips_group2.o /work/pico/target/release/cuda-objs/keccak_sliced.o /work/pico/target/release/cuda-objs/oss_check_layout.o /work/pico/target/release/cuda-objs/history_self_test.o
+warning: pico-gpu-api@3.2.0: [CUDA Build] STEP 6.3: Executing linker...
+warning: pico-gpu-api@3.2.0: [CUDA Build] Library linked successfully
+warning: pico-gpu-api@3.2.0: [CUDA Build] === STEP 6 COMPLETE ===
+warning: pico-gpu-api@3.2.0: [CUDA Build] === STEP 7: RUNTIME CONFIGURATION ===
+warning: pico-gpu-api@3.2.0: [CUDA Build] Added runtime library path: /work/pico
+warning: pico-gpu-api@3.2.0: [CUDA Build] ========================================
+warning: pico-gpu-api@3.2.0: [CUDA Build] BUILD COMPLETE
+warning: pico-gpu-api@3.2.0: [CUDA Build] ========================================
+warning: variable does not need to be mutable
+    --> cuda-mle/src/logup_zerocheck/mod.rs:2583:13
+     |
+2583 |         let mut batch_fold =
+     |             ----^^^^^^^^^^
+     |             |
+     |             help: remove this `mut`
+     |
+     = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `cuda-mle` (lib) generated 1 warning (run `cargo fix --lib -p cuda-mle` to apply 1 suggestion)

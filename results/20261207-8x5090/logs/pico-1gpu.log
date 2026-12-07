@@ -1,0 +1,331 @@
++ [[ 1 =~ ^[0-9]+$ ]]
++ export PROVER_COUNT=1
++ PROVER_COUNT=1
++ shift
++ '[' -n 0 ']'
+++ tr , '\n'
+++ grep -c .
++ visible_gpus=1
++ '[' 1 -gt 0 ']'
++ '[' 1 -gt 1 ']'
++ echo '[single_node_mle] PROVER_COUNT=1 (visible GPUs: 1)'
+[single_node_mle] PROVER_COUNT=1 (visible GPUs: 1)
++ export 'RUSTFLAGS=-C target-cpu=native -C opt-level=3 -C codegen-units=1'
++ RUSTFLAGS='-C target-cpu=native -C opt-level=3 -C codegen-units=1'
++ export RUST_LOG=warn,bench=info,distributed_vm::mle=info,mle_soundness=info
++ RUST_LOG=warn,bench=info,distributed_vm::mle=info,mle_soundness=info
++ export RUST_BACKTRACE=1
++ RUST_BACKTRACE=1
++ export RUST_MIN_STACK=16777216
++ RUST_MIN_STACK=16777216
++ export CHUNK_SIZE=8388608
++ CHUNK_SIZE=8388608
++ export MLE_LOG_STACKED_HEIGHT=23
++ MLE_LOG_STACKED_HEIGHT=23
++ export RS_STREAM_BLOCKS=8
++ RS_STREAM_BLOCKS=8
++ export CHUNK_BATCH_SIZE=1
++ CHUNK_BATCH_SIZE=1
++ export MLE_HISTORY_SLOTS=16
++ MLE_HISTORY_SLOTS=16
++ export MEMORY_POOL_SIZE=16
++ MEMORY_POOL_SIZE=16
++ export MEMORY_RECYCLER_THREADS=4
++ MEMORY_RECYCLER_THREADS=4
++ export MLE_PREWARM=1
++ MLE_PREWARM=1
++ export MLE_HEAP_PREWARM_GB=6
++ MLE_HEAP_PREWARM_GB=6
++ export TCMALLOC_RELEASE_RATE=0
++ TCMALLOC_RELEASE_RATE=0
++ export NUM_THREADS=8
++ NUM_THREADS=8
++ export RAYON_NUM_THREADS=32
++ RAYON_NUM_THREADS=32
++ export PICO_GPU_MEM=5090
++ PICO_GPU_MEM=5090
++ export MEM_POOL_RESERVE_SIZE=28000000000
++ MEM_POOL_RESERVE_SIZE=28000000000
++ export G1_JIT=1
++ G1_JIT=1
++ export Z1_JIT=1
++ Z1_JIT=1
++ export G1_JIT_MAX_RULES=2000
++ G1_JIT_MAX_RULES=2000
++ export Z1_JIT_MAX_RULES=11000
++ Z1_JIT_MAX_RULES=11000
++ export Z1_JIT_SEG_RULES=400
++ Z1_JIT_SEG_RULES=400
++ export MLE_JIT_MAXRREG_Z1=128
++ MLE_JIT_MAXRREG_Z1=128
++ export MLE_JIT_CACHE_DIR=/root/.mle_jit_cache
++ MLE_JIT_CACHE_DIR=/root/.mle_jit_cache
++ export MLE_CONVERT_PREBUILD_PK=1
++ MLE_CONVERT_PREBUILD_PK=1
++ export MLE_COMBINE_OVERLAP_KEYGEN=1
++ MLE_COMBINE_OVERLAP_KEYGEN=1
++ ELF=reth
++ N=188
++ export MLE_STEP=compress
++ MLE_STEP=compress
++ '[' -z '' ']'
+++ dirname ./single_node_mle.sh
++ . ./detect_cuda.sh
++ pico_cuda_detect
++ case "${PICO_CUDA:-}" in
++ pico_cuda_nvcc
++ local dir
++ nvcc --version
++ return 0
++ nvidia-smi -L
++ grep -q '^GPU '
++ PICO_BACKEND=cuda
+++ pico_cuda_version
+++ nvcc --version
+++ sed -n 's/.*release \([0-9.]*\).*/\1/p'
++ echo 'pico: GPU build with CUDA 12.9 (PICO_CUDA=0 builds for CPU)'
+pico: GPU build with CUDA 12.9 (PICO_CUDA=0 builds for CPU)
++ '[' cuda = cuda ']'
++ FEATURES='bigint-rug tcmalloc mmap-memory aot-emulator cuda'
++ CARGO_BUILD_JOBS=192
++ cargo build --bin mle-single-node --release --features 'bigint-rug tcmalloc mmap-memory aot-emulator cuda'
+   Compiling cudart v0.1.0 (https://github.com/brevis-network/era-cuda.git?rev=4277a3558fce68b5ae48bc80055046bb1d0d6ed4#4277a355)
+warning: cuda-mle@3.2.0: /root/.cargo/git/checkouts/pico-gpu-0ac5165e67d5c1b9/ac963af/src/prover/ntt/rs_ntt_fastpath.cu(386): warning #20054-D: dynamic initialization is not supported for a function-scope static __shared__ variable within a __device__/__global__ function
+warning: cuda-mle@3.2.0:       __attribute__((shared)) fr_t tile[1024 * 9];
+warning: cuda-mle@3.2.0:                                    ^
+warning: cuda-mle@3.2.0: 
+warning: cuda-mle@3.2.0: Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+warning: cuda-mle@3.2.0: 
+   Compiling pico-vm v3.2.0 (/work/pico/vm)
+warning: pico-gpu-api@3.2.0: [CUDA Build] ========================================
+warning: pico-gpu-api@3.2.0: [CUDA Build] STARTING OPTIMIZED CUDA BUILD PROCESS
+warning: pico-gpu-api@3.2.0: [CUDA Build] ========================================
+warning: pico-gpu-api@3.2.0: [CUDA Build] === STEP 1: ENVIRONMENT SETUP ===
+warning: pico-gpu-api@3.2.0: [CUDA Build] Build output dir: /work/pico/target/release/build/pico-gpu-api/0a56bb594a4887ee/out
+warning: pico-gpu-api@3.2.0: [CUDA Build] CUDA source dir: /work/pico/gpu-api/cuda
+warning: pico-gpu-api@3.2.0: [CUDA Build] Target library: /work/pico/libgpu_api.so
+warning: pico-gpu-api@3.2.0: [CUDA Build] === STEP 2: COMPILER VERIFICATION ===
+warning: pico-gpu-api@3.2.0: [CUDA Build] NVCC compiler verified
+warning: pico-gpu-api@3.2.0: [CUDA Build] GPU target architectures: 120
+warning: pico-gpu-api@3.2.0: [CUDA Build] Added target: sm_120
+warning: pico-gpu-api@3.2.0: [CUDA Build] === STEP 3: SOURCE DISCOVERY ===
+warning: pico-gpu-api@3.2.0: [CUDA Build] Integrating pico-gpu dependency: /root/.cargo/git/checkouts/pico-gpu-0ac5165e67d5c1b9/ac963af
+warning: pico-gpu-api@3.2.0: [CUDA Build] Found 5 total source files
+warning: pico-gpu-api@3.2.0: [CUDA Build] Object directory: /work/pico/target/release/cuda-objs
+warning: pico-gpu-api@3.2.0: [CUDA Build] === STEP 5: FINGERPRINTED COMPILATION ===
+warning: pico-gpu-api@3.2.0: [CUDA Build] STEP 5.2: Scanning dependencies...
+warning: pico-gpu-api@3.2.0: [CUDA Build] Fingerprinted 5 sources in 1.2s
+warning: pico-gpu-api@3.2.0: [CUDA Build] All 5 objects current
+warning: pico-gpu-api@3.2.0: [CUDA Build] === STEP 6: LINKING ===
+warning: pico-gpu-api@3.2.0: [CUDA Build] STEP 6.2: Preparing link arguments...
+warning: pico-gpu-api@3.2.0: [CUDA Build] Link command: nvcc -I/root/.cargo/git/checkouts/pico-gpu-0ac5165e67d5c1b9/ac963af/src -ccbin=/usr/bin/g++-11 -std=c++17 -Xcompiler -fPIC -DFEATURE_KOALA_BEAR -DKOALA_BEAR_CANONICAL -DTAKE_RESPONSIBILITY_FOR_ERROR_MESSAGE --extended-lambda --ptxas-options=-v -shared -o /work/pico/libgpu_api.so -lnvrtc -lcuda /work/pico/target/release/cuda-objs/chips_group1.o /work/pico/target/release/cuda-objs/chips_group2.o /work/pico/target/release/cuda-objs/keccak_sliced.o /work/pico/target/release/cuda-objs/oss_check_layout.o /work/pico/target/release/cuda-objs/history_self_test.o
+warning: pico-gpu-api@3.2.0: [CUDA Build] STEP 6.3: Executing linker...
+warning: pico-gpu-api@3.2.0: [CUDA Build] Library linked successfully
+warning: pico-gpu-api@3.2.0: [CUDA Build] === STEP 6 COMPLETE ===
+warning: pico-gpu-api@3.2.0: [CUDA Build] === STEP 7: RUNTIME CONFIGURATION ===
+warning: pico-gpu-api@3.2.0: [CUDA Build] Added runtime library path: /work/pico
+warning: pico-gpu-api@3.2.0: [CUDA Build] ========================================
+warning: pico-gpu-api@3.2.0: [CUDA Build] BUILD COMPLETE
+warning: pico-gpu-api@3.2.0: [CUDA Build] ========================================
+warning: variable does not need to be mutable
+    --> cuda-mle/src/logup_zerocheck/mod.rs:2583:13
+     |
+2583 |         let mut batch_fold =
+     |             ----^^^^^^^^^^
+     |             |
+     |             help: remove this `mut`
+     |
+     = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `cuda-mle` (lib) generated 1 warning (run `cargo fix --lib -p cuda-mle` to apply 1 suggestion)
+   Compiling pico-aot-runtime v3.2.0 (/work/pico/aot-runtime)
+   Compiling pico-aot-chunk-017 v0.1.0 (/work/pico/aot-generated/chunks/chunk_017)
+   Compiling pico-aot-chunk-172 v0.1.0 (/work/pico/aot-generated/chunks/chunk_172)
+   Compiling pico-aot-chunk-004 v0.1.0 (/work/pico/aot-generated/chunks/chunk_004)
+   Compiling pico-aot-chunk-159 v0.1.0 (/work/pico/aot-generated/chunks/chunk_159)
+   Compiling pico-aot-chunk-146 v0.1.0 (/work/pico/aot-generated/chunks/chunk_146)
+   Compiling pico-aot-chunk-133 v0.1.0 (/work/pico/aot-generated/chunks/chunk_133)
+   Compiling pico-aot-chunk-120 v0.1.0 (/work/pico/aot-generated/chunks/chunk_120)
+   Compiling pico-aot-chunk-107 v0.1.0 (/work/pico/aot-generated/chunks/chunk_107)
+   Compiling pico-aot-chunk-094 v0.1.0 (/work/pico/aot-generated/chunks/chunk_094)
+   Compiling pico-aot-chunk-249 v0.1.0 (/work/pico/aot-generated/chunks/chunk_249)
+   Compiling pico-aot-chunk-081 v0.1.0 (/work/pico/aot-generated/chunks/chunk_081)
+   Compiling pico-aot-chunk-236 v0.1.0 (/work/pico/aot-generated/chunks/chunk_236)
+   Compiling pico-aot-chunk-068 v0.1.0 (/work/pico/aot-generated/chunks/chunk_068)
+   Compiling pico-aot-chunk-223 v0.1.0 (/work/pico/aot-generated/chunks/chunk_223)
+   Compiling pico-aot-chunk-055 v0.1.0 (/work/pico/aot-generated/chunks/chunk_055)
+   Compiling pico-aot-chunk-210 v0.1.0 (/work/pico/aot-generated/chunks/chunk_210)
+   Compiling pico-aot-chunk-042 v0.1.0 (/work/pico/aot-generated/chunks/chunk_042)
+   Compiling pico-aot-chunk-197 v0.1.0 (/work/pico/aot-generated/chunks/chunk_197)
+   Compiling pico-aot-chunk-029 v0.1.0 (/work/pico/aot-generated/chunks/chunk_029)
+   Compiling pico-aot-chunk-184 v0.1.0 (/work/pico/aot-generated/chunks/chunk_184)
+   Compiling pico-aot-chunk-016 v0.1.0 (/work/pico/aot-generated/chunks/chunk_016)
+   Compiling pico-aot-chunk-171 v0.1.0 (/work/pico/aot-generated/chunks/chunk_171)
+   Compiling pico-aot-chunk-003 v0.1.0 (/work/pico/aot-generated/chunks/chunk_003)
+   Compiling pico-aot-chunk-158 v0.1.0 (/work/pico/aot-generated/chunks/chunk_158)
+   Compiling pico-aot-chunk-145 v0.1.0 (/work/pico/aot-generated/chunks/chunk_145)
+   Compiling pico-aot-chunk-132 v0.1.0 (/work/pico/aot-generated/chunks/chunk_132)
+   Compiling pico-aot-chunk-119 v0.1.0 (/work/pico/aot-generated/chunks/chunk_119)
+   Compiling pico-aot-chunk-106 v0.1.0 (/work/pico/aot-generated/chunks/chunk_106)
+   Compiling pico-aot-chunk-093 v0.1.0 (/work/pico/aot-generated/chunks/chunk_093)
+   Compiling pico-aot-chunk-248 v0.1.0 (/work/pico/aot-generated/chunks/chunk_248)
+   Compiling pico-aot-chunk-080 v0.1.0 (/work/pico/aot-generated/chunks/chunk_080)
+   Compiling pico-aot-chunk-235 v0.1.0 (/work/pico/aot-generated/chunks/chunk_235)
+   Compiling pico-aot-chunk-067 v0.1.0 (/work/pico/aot-generated/chunks/chunk_067)
+   Compiling pico-aot-chunk-222 v0.1.0 (/work/pico/aot-generated/chunks/chunk_222)
+   Compiling pico-aot-chunk-054 v0.1.0 (/work/pico/aot-generated/chunks/chunk_054)
+   Compiling pico-aot-chunk-209 v0.1.0 (/work/pico/aot-generated/chunks/chunk_209)
+   Compiling pico-aot-chunk-041 v0.1.0 (/work/pico/aot-generated/chunks/chunk_041)
+   Compiling pico-aot-chunk-196 v0.1.0 (/work/pico/aot-generated/chunks/chunk_196)
+   Compiling pico-aot-chunk-028 v0.1.0 (/work/pico/aot-generated/chunks/chunk_028)
+   Compiling pico-aot-chunk-183 v0.1.0 (/work/pico/aot-generated/chunks/chunk_183)
+   Compiling pico-aot-chunk-015 v0.1.0 (/work/pico/aot-generated/chunks/chunk_015)
+   Compiling pico-aot-chunk-170 v0.1.0 (/work/pico/aot-generated/chunks/chunk_170)
+   Compiling pico-aot-chunk-157 v0.1.0 (/work/pico/aot-generated/chunks/chunk_157)
+   Compiling pico-aot-chunk-002 v0.1.0 (/work/pico/aot-generated/chunks/chunk_002)
+   Compiling pico-aot-chunk-144 v0.1.0 (/work/pico/aot-generated/chunks/chunk_144)
+   Compiling pico-aot-chunk-131 v0.1.0 (/work/pico/aot-generated/chunks/chunk_131)
+   Compiling pico-aot-chunk-118 v0.1.0 (/work/pico/aot-generated/chunks/chunk_118)
+   Compiling pico-aot-chunk-105 v0.1.0 (/work/pico/aot-generated/chunks/chunk_105)
+   Compiling pico-aot-chunk-092 v0.1.0 (/work/pico/aot-generated/chunks/chunk_092)
+   Compiling pico-aot-chunk-247 v0.1.0 (/work/pico/aot-generated/chunks/chunk_247)
+   Compiling pico-aot-chunk-079 v0.1.0 (/work/pico/aot-generated/chunks/chunk_079)
+   Compiling pico-aot-chunk-234 v0.1.0 (/work/pico/aot-generated/chunks/chunk_234)
+   Compiling pico-aot-chunk-066 v0.1.0 (/work/pico/aot-generated/chunks/chunk_066)
+   Compiling pico-aot-chunk-221 v0.1.0 (/work/pico/aot-generated/chunks/chunk_221)
+   Compiling pico-aot-chunk-053 v0.1.0 (/work/pico/aot-generated/chunks/chunk_053)
+   Compiling pico-aot-chunk-208 v0.1.0 (/work/pico/aot-generated/chunks/chunk_208)
+   Compiling pico-aot-chunk-040 v0.1.0 (/work/pico/aot-generated/chunks/chunk_040)
+   Compiling pico-aot-chunk-195 v0.1.0 (/work/pico/aot-generated/chunks/chunk_195)
+   Compiling pico-aot-chunk-027 v0.1.0 (/work/pico/aot-generated/chunks/chunk_027)
+   Compiling pico-aot-chunk-182 v0.1.0 (/work/pico/aot-generated/chunks/chunk_182)
+   Compiling pico-aot-chunk-014 v0.1.0 (/work/pico/aot-generated/chunks/chunk_014)
+   Compiling pico-aot-chunk-169 v0.1.0 (/work/pico/aot-generated/chunks/chunk_169)
+   Compiling pico-aot-chunk-001 v0.1.0 (/work/pico/aot-generated/chunks/chunk_001)
+   Compiling pico-aot-chunk-156 v0.1.0 (/work/pico/aot-generated/chunks/chunk_156)
+   Compiling pico-aot-chunk-143 v0.1.0 (/work/pico/aot-generated/chunks/chunk_143)
+   Compiling pico-aot-chunk-130 v0.1.0 (/work/pico/aot-generated/chunks/chunk_130)
+   Compiling pico-aot-chunk-117 v0.1.0 (/work/pico/aot-generated/chunks/chunk_117)
+   Compiling pico-aot-chunk-104 v0.1.0 (/work/pico/aot-generated/chunks/chunk_104)
+   Compiling pico-aot-chunk-091 v0.1.0 (/work/pico/aot-generated/chunks/chunk_091)
+   Compiling pico-aot-chunk-078 v0.1.0 (/work/pico/aot-generated/chunks/chunk_078)
+   Compiling pico-aot-chunk-233 v0.1.0 (/work/pico/aot-generated/chunks/chunk_233)
+   Compiling pico-aot-chunk-246 v0.1.0 (/work/pico/aot-generated/chunks/chunk_246)
+   Compiling pico-aot-chunk-065 v0.1.0 (/work/pico/aot-generated/chunks/chunk_065)
+   Compiling pico-aot-chunk-220 v0.1.0 (/work/pico/aot-generated/chunks/chunk_220)
+   Compiling pico-aot-chunk-052 v0.1.0 (/work/pico/aot-generated/chunks/chunk_052)
+   Compiling pico-aot-chunk-039 v0.1.0 (/work/pico/aot-generated/chunks/chunk_039)
+   Compiling pico-aot-chunk-194 v0.1.0 (/work/pico/aot-generated/chunks/chunk_194)
+   Compiling pico-aot-chunk-207 v0.1.0 (/work/pico/aot-generated/chunks/chunk_207)
+   Compiling pico-aot-chunk-026 v0.1.0 (/work/pico/aot-generated/chunks/chunk_026)
+   Compiling pico-aot-chunk-181 v0.1.0 (/work/pico/aot-generated/chunks/chunk_181)
+   Compiling pico-aot-chunk-168 v0.1.0 (/work/pico/aot-generated/chunks/chunk_168)
+   Compiling pico-aot-chunk-013 v0.1.0 (/work/pico/aot-generated/chunks/chunk_013)
+   Compiling pico-aot-chunk-000 v0.1.0 (/work/pico/aot-generated/chunks/chunk_000)
+   Compiling pico-aot-chunk-155 v0.1.0 (/work/pico/aot-generated/chunks/chunk_155)
+   Compiling pico-aot-chunk-142 v0.1.0 (/work/pico/aot-generated/chunks/chunk_142)
+   Compiling pico-aot-chunk-129 v0.1.0 (/work/pico/aot-generated/chunks/chunk_129)
+   Compiling pico-aot-chunk-116 v0.1.0 (/work/pico/aot-generated/chunks/chunk_116)
+   Compiling pico-aot-chunk-103 v0.1.0 (/work/pico/aot-generated/chunks/chunk_103)
+   Compiling pico-aot-chunk-090 v0.1.0 (/work/pico/aot-generated/chunks/chunk_090)
+   Compiling pico-aot-chunk-245 v0.1.0 (/work/pico/aot-generated/chunks/chunk_245)
+   Compiling pico-aot-chunk-077 v0.1.0 (/work/pico/aot-generated/chunks/chunk_077)
+   Compiling pico-aot-chunk-232 v0.1.0 (/work/pico/aot-generated/chunks/chunk_232)
+   Compiling pico-aot-chunk-064 v0.1.0 (/work/pico/aot-generated/chunks/chunk_064)
+   Compiling pico-aot-chunk-219 v0.1.0 (/work/pico/aot-generated/chunks/chunk_219)
+   Compiling pico-aot-chunk-051 v0.1.0 (/work/pico/aot-generated/chunks/chunk_051)
+   Compiling pico-aot-chunk-206 v0.1.0 (/work/pico/aot-generated/chunks/chunk_206)
+   Compiling pico-aot-chunk-193 v0.1.0 (/work/pico/aot-generated/chunks/chunk_193)
+   Compiling pico-aot-chunk-038 v0.1.0 (/work/pico/aot-generated/chunks/chunk_038)
+   Compiling pico-aot-chunk-025 v0.1.0 (/work/pico/aot-generated/chunks/chunk_025)
+   Compiling pico-aot-chunk-180 v0.1.0 (/work/pico/aot-generated/chunks/chunk_180)
+   Compiling pico-aot-chunk-012 v0.1.0 (/work/pico/aot-generated/chunks/chunk_012)
+   Compiling pico-aot-chunk-167 v0.1.0 (/work/pico/aot-generated/chunks/chunk_167)
+   Compiling pico-aot-chunk-154 v0.1.0 (/work/pico/aot-generated/chunks/chunk_154)
+   Compiling pico-aot-chunk-141 v0.1.0 (/work/pico/aot-generated/chunks/chunk_141)
+   Compiling pico-aot-chunk-128 v0.1.0 (/work/pico/aot-generated/chunks/chunk_128)
+   Compiling pico-aot-chunk-115 v0.1.0 (/work/pico/aot-generated/chunks/chunk_115)
+   Compiling pico-aot-chunk-102 v0.1.0 (/work/pico/aot-generated/chunks/chunk_102)
+   Compiling pico-aot-chunk-089 v0.1.0 (/work/pico/aot-generated/chunks/chunk_089)
+   Compiling pico-aot-chunk-244 v0.1.0 (/work/pico/aot-generated/chunks/chunk_244)
+   Compiling pico-aot-chunk-063 v0.1.0 (/work/pico/aot-generated/chunks/chunk_063)
+   Compiling pico-aot-chunk-076 v0.1.0 (/work/pico/aot-generated/chunks/chunk_076)
+   Compiling pico-aot-chunk-218 v0.1.0 (/work/pico/aot-generated/chunks/chunk_218)
+   Compiling pico-aot-chunk-231 v0.1.0 (/work/pico/aot-generated/chunks/chunk_231)
+   Compiling pico-aot-chunk-050 v0.1.0 (/work/pico/aot-generated/chunks/chunk_050)
+   Compiling pico-aot-chunk-205 v0.1.0 (/work/pico/aot-generated/chunks/chunk_205)
+   Compiling pico-aot-chunk-037 v0.1.0 (/work/pico/aot-generated/chunks/chunk_037)
+   Compiling pico-aot-chunk-192 v0.1.0 (/work/pico/aot-generated/chunks/chunk_192)
+   Compiling pico-aot-chunk-024 v0.1.0 (/work/pico/aot-generated/chunks/chunk_024)
+   Compiling pico-aot-chunk-179 v0.1.0 (/work/pico/aot-generated/chunks/chunk_179)
+   Compiling pico-aot-chunk-011 v0.1.0 (/work/pico/aot-generated/chunks/chunk_011)
+   Compiling pico-aot-chunk-166 v0.1.0 (/work/pico/aot-generated/chunks/chunk_166)
+   Compiling pico-aot-chunk-153 v0.1.0 (/work/pico/aot-generated/chunks/chunk_153)
+   Compiling pico-aot-chunk-140 v0.1.0 (/work/pico/aot-generated/chunks/chunk_140)
+   Compiling pico-aot-chunk-127 v0.1.0 (/work/pico/aot-generated/chunks/chunk_127)
+   Compiling pico-aot-chunk-114 v0.1.0 (/work/pico/aot-generated/chunks/chunk_114)
+   Compiling pico-aot-chunk-101 v0.1.0 (/work/pico/aot-generated/chunks/chunk_101)
+   Compiling pico-aot-chunk-243 v0.1.0 (/work/pico/aot-generated/chunks/chunk_243)
+   Compiling pico-aot-chunk-088 v0.1.0 (/work/pico/aot-generated/chunks/chunk_088)
+   Compiling pico-aot-chunk-075 v0.1.0 (/work/pico/aot-generated/chunks/chunk_075)
+   Compiling pico-aot-chunk-230 v0.1.0 (/work/pico/aot-generated/chunks/chunk_230)
+   Compiling pico-aot-chunk-062 v0.1.0 (/work/pico/aot-generated/chunks/chunk_062)
+   Compiling pico-aot-chunk-217 v0.1.0 (/work/pico/aot-generated/chunks/chunk_217)
+   Compiling pico-aot-chunk-204 v0.1.0 (/work/pico/aot-generated/chunks/chunk_204)
+   Compiling pico-aot-chunk-049 v0.1.0 (/work/pico/aot-generated/chunks/chunk_049)
+   Compiling pico-aot-chunk-023 v0.1.0 (/work/pico/aot-generated/chunks/chunk_023)
+   Compiling pico-aot-chunk-036 v0.1.0 (/work/pico/aot-generated/chunks/chunk_036)
+   Compiling pico-aot-chunk-178 v0.1.0 (/work/pico/aot-generated/chunks/chunk_178)
+   Compiling pico-aot-chunk-191 v0.1.0 (/work/pico/aot-generated/chunks/chunk_191)
+   Compiling pico-aot-chunk-010 v0.1.0 (/work/pico/aot-generated/chunks/chunk_010)
+   Compiling pico-aot-chunk-165 v0.1.0 (/work/pico/aot-generated/chunks/chunk_165)
+   Compiling pico-aot-chunk-152 v0.1.0 (/work/pico/aot-generated/chunks/chunk_152)
+   Compiling pico-aot-chunk-139 v0.1.0 (/work/pico/aot-generated/chunks/chunk_139)
+   Compiling pico-aot-chunk-126 v0.1.0 (/work/pico/aot-generated/chunks/chunk_126)
+   Compiling pico-aot-chunk-113 v0.1.0 (/work/pico/aot-generated/chunks/chunk_113)
+   Compiling pico-aot-chunk-100 v0.1.0 (/work/pico/aot-generated/chunks/chunk_100)
+   Compiling pico-aot-chunk-087 v0.1.0 (/work/pico/aot-generated/chunks/chunk_087)
+   Compiling pico-aot-chunk-074 v0.1.0 (/work/pico/aot-generated/chunks/chunk_074)
+   Compiling pico-aot-chunk-061 v0.1.0 (/work/pico/aot-generated/chunks/chunk_061)
+   Compiling pico-aot-chunk-216 v0.1.0 (/work/pico/aot-generated/chunks/chunk_216)
+   Compiling pico-aot-chunk-229 v0.1.0 (/work/pico/aot-generated/chunks/chunk_229)
+   Compiling pico-aot-chunk-048 v0.1.0 (/work/pico/aot-generated/chunks/chunk_048)
+   Compiling pico-aot-chunk-203 v0.1.0 (/work/pico/aot-generated/chunks/chunk_203)
+   Compiling pico-aot-chunk-242 v0.1.0 (/work/pico/aot-generated/chunks/chunk_242)
+   Compiling pico-aot-chunk-035 v0.1.0 (/work/pico/aot-generated/chunks/chunk_035)
+   Compiling pico-aot-chunk-190 v0.1.0 (/work/pico/aot-generated/chunks/chunk_190)
+   Compiling pico-aot-chunk-022 v0.1.0 (/work/pico/aot-generated/chunks/chunk_022)
+   Compiling pico-aot-chunk-177 v0.1.0 (/work/pico/aot-generated/chunks/chunk_177)
+   Compiling pico-aot-chunk-009 v0.1.0 (/work/pico/aot-generated/chunks/chunk_009)
+   Compiling pico-aot-chunk-164 v0.1.0 (/work/pico/aot-generated/chunks/chunk_164)
+   Compiling pico-aot-chunk-151 v0.1.0 (/work/pico/aot-generated/chunks/chunk_151)
+   Compiling pico-aot-chunk-138 v0.1.0 (/work/pico/aot-generated/chunks/chunk_138)
+   Compiling pico-aot-chunk-125 v0.1.0 (/work/pico/aot-generated/chunks/chunk_125)
+   Compiling pico-aot-chunk-112 v0.1.0 (/work/pico/aot-generated/chunks/chunk_112)
+   Compiling pico-aot-chunk-099 v0.1.0 (/work/pico/aot-generated/chunks/chunk_099)
+   Compiling pico-aot-chunk-086 v0.1.0 (/work/pico/aot-generated/chunks/chunk_086)
+   Compiling pico-aot-chunk-241 v0.1.0 (/work/pico/aot-generated/chunks/chunk_241)
+   Compiling pico-aot-chunk-073 v0.1.0 (/work/pico/aot-generated/chunks/chunk_073)
+   Compiling pico-aot-chunk-228 v0.1.0 (/work/pico/aot-generated/chunks/chunk_228)
+   Compiling pico-aot-chunk-060 v0.1.0 (/work/pico/aot-generated/chunks/chunk_060)
+   Compiling pico-aot-chunk-215 v0.1.0 (/work/pico/aot-generated/chunks/chunk_215)
+   Compiling pico-aot-chunk-047 v0.1.0 (/work/pico/aot-generated/chunks/chunk_047)
+   Compiling pico-aot-chunk-202 v0.1.0 (/work/pico/aot-generated/chunks/chunk_202)
+   Compiling pico-aot-chunk-034 v0.1.0 (/work/pico/aot-generated/chunks/chunk_034)
+   Compiling pico-aot-chunk-189 v0.1.0 (/work/pico/aot-generated/chunks/chunk_189)
+   Compiling pico-aot-chunk-021 v0.1.0 (/work/pico/aot-generated/chunks/chunk_021)
+   Compiling pico-aot-chunk-008 v0.1.0 (/work/pico/aot-generated/chunks/chunk_008)
+   Compiling pico-aot-chunk-163 v0.1.0 (/work/pico/aot-generated/chunks/chunk_163)
+   Compiling pico-aot-chunk-150 v0.1.0 (/work/pico/aot-generated/chunks/chunk_150)
+   Compiling pico-aot-chunk-176 v0.1.0 (/work/pico/aot-generated/chunks/chunk_176)
+   Compiling pico-aot-chunk-137 v0.1.0 (/work/pico/aot-generated/chunks/chunk_137)
+   Compiling pico-aot-chunk-124 v0.1.0 (/work/pico/aot-generated/chunks/chunk_124)
+   Compiling pico-aot-chunk-111 v0.1.0 (/work/pico/aot-generated/chunks/chunk_111)
+   Compiling pico-aot-chunk-098 v0.1.0 (/work/pico/aot-generated/chunks/chunk_098)
+   Compiling pico-aot-chunk-085 v0.1.0 (/work/pico/aot-generated/chunks/chunk_085)
+   Compiling pico-aot-chunk-240 v0.1.0 (/work/pico/aot-generated/chunks/chunk_240)
+   Compiling pico-aot-chunk-072 v0.1.0 (/work/pico/aot-generated/chunks/chunk_072)
+   Compiling pico-aot-chunk-059 v0.1.0 (/work/pico/aot-generated/chunks/chunk_059)
+   Compiling pico-aot-chunk-214 v0.1.0 (/work/pico/aot-generated/chunks/chunk_214)
+   Compiling pico-aot-chunk-046 v0.1.0 (/work/pico/aot-generated/chunks/chunk_046)
+   Compiling pico-aot-chunk-201 v0.1.0 (/work/pico/aot-generated/chunks/chunk_201)
