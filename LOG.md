@@ -76,3 +76,10 @@
   49 Mgas block (1 GPU: 19.1 s). In it, the 8 workers finish the base in ~1.6 s; the rest is the coordinator's
   recursion levels on its single card. Cluster modes now run every block twice in the same processes and
   record the warm run (cold attempt logs in `logs/lambda-8gpu-cold-attempt/`). Restarted phases 8, 2.
+- 23:05 UTC: matrix done (270 rows). Summary: `results/20261207-8x5090/SUMMARY.md`.
+- Pico's 3 failing blocks with a guest rebuilt from rsp `pico-rv64` (sha256 21541f74…, `setup/pico_guest.sh`):
+  same failure (guest panics, `panic=abort` → exit 1; Pico does not surface the message), and the 12 other
+  blocks within ±3 % of the bundled guest (`results/20261207-pico-rsp-guest/`). So not the ELF version.
+  rsp's native host executor accepts the same inputs. Open: a debug guest build to see the panic.
+- 23:22 UTC: destroyed 64631957. Inputs published as release `inputs-20261207` (sha256 in
+  `results/20261207-8x5090/inputs-zs.tgz.sha256`). Vast credit 1020 → 985.93: the whole project cost ≈ $34.

@@ -88,5 +88,6 @@ at a node that serves `debug_executionWitness` (own reth/ethrex node or a paid p
    `logs/` (raw logs of every run), `hw/` (nvidia-smi -q, topology, lscpu, RAM, Vast ids).
    Copy that directory into `results/` of this repo.
 
-To prove the published inputs instead of fresh blocks, download the inputs release into `/work/inputs/`
-before `run/all.sh`; it then skips fetching.
+To prove the published inputs: download release `inputs-20261207`, extract to `/work/inputs-zs`, run the
+setup scripts, then `OUT=/work/results/<date> INPUTS=/work/inputs-zs run/matrix.sh 1 "1 8 2"` and
+`run/report.py`. The 2026-12-07 run took ~3 h on the 8×5090 host including setup; the project cost ~$34.
