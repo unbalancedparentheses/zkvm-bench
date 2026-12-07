@@ -19,3 +19,9 @@
   Real cost is $1.09/h with storage.
 - Lambda built (`cli --features cuda` in 1m20s). Smoke run, PR reference block 25368371 (2.4 Mgas), 1×5090 on
   EPYC 7742: 8.209 s and 8.280 s (`Proving time`), proof 343 KB at `--compression 1`, both verified.
+- The Zen 5 offer (64197089, EPYC 9755) was taken before we rented it; no Zen 5 8×5090 left on Vast.
+  Rented instead **64626567 → instance 64631957**: 8×5090, AMD EPYC 9B14 (Genoa, Zen 4, 96c/192t), 756 GB,
+  PCIe 5 x16 per GPU, Alberta CA, $7.47/h. All provers run on this one host.
+- ZisK: zisk-eth-client needs `git submodule update --init` (third_party/ziskethone). `cargo-zisk prove` has
+  `-u/--unlock-mapped-memory`, used because of the memlock cap.
+- Pico: `generate_crates` failed with EMFILE at the default 1024 open files; raised to the hard limit.
