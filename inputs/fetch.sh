@@ -51,7 +51,9 @@ fetch_one() {
 launched=0; last=0
 while [ $launched -lt $N ]; do
   while [ "$(jobs -rp | wc -l)" -ge "$WORKERS" ]; do sleep 5; done
-  head=$(( $(rpc '{"jsonrpc":"2.0","id":1,"method":"eth_blockNumber","params":[]}' | jq -r .result) ))
+  h=$(rpc '{"jsonrpc":"2.0","id":1,"method":"eth_blockNumber","params":[]}' | jq -r '.result // empty' 2>/dev/null)
+  [ -z "$h" ] && { sleep 5; continue; }   # rate-limited: retry
+  head=$(( h ))
   b=$(( head - 2 )); [ $b -le $last ] && { sleep 6; continue; }
   last=$b; launched=$((launched + 1))
   echo "launch $launched/$N block $b (head $head)"
