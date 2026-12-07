@@ -61,3 +61,6 @@
   The per-process attempt's log is kept under `logs/pico-per-process-attempt/`.
   Note: Lambda and ZisK run one process per block; their reported timers also exclude setup
   (Lambda `Proving time`, ZisK `Proof generated in`).
+- 20:59–21:23 UTC lost: `pkill -f "^tmux new -d -s calib"` meant for a stale client matched the tmux *server*
+  (it keeps the first client's command line), which killed the matrix session. Restarted from the same point
+  (Pico 1 GPU resident, then phases 8, 2). Lesson: stop sessions with `tmux kill-session`, never by pattern.
