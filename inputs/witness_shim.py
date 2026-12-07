@@ -55,7 +55,7 @@ class Shim(BaseHTTPRequestHandler):
 
     def forward(self, body):
         req = urllib.request.Request(
-            self.upstream, data=body, headers={"content-type": "application/json"}
+            self.upstream, data=body, headers={"content-type": "application/json", "user-agent": "curl/8.5.0"}
         )
         with urllib.request.urlopen(req, timeout=120) as r:
             return r.read()
@@ -84,7 +84,8 @@ class Shim(BaseHTTPRequestHandler):
         try:
             out = [self.answer(c) for c in call] if isinstance(call, list) else self.answer(call)
         except Exception as e:  # report upstream failures as JSON-RPC errors
-            out = {"jsonrpc": "2.0", "id": None, "error": {"code": -32603, "message": str(e)}}
+            cid = call[0].get("id") if isinstance(call, list) and call else (call.get("id") if isinstance(call, dict) else None)
+            out = {"jsonrpc": "2.0", "id": cid, "error": {"code": -32603, "message": str(e)}}
         data = json.dumps(out).encode()
         self.send_response(200)
         self.send_header("content-type", "application/json")
