@@ -54,7 +54,8 @@ while [ $launched -lt $N ]; do
   h=$(rpc '{"jsonrpc":"2.0","id":1,"method":"eth_blockNumber","params":[]}' | jq -r '.result // empty' 2>/dev/null)
   [ -z "$h" ] && { sleep 5; continue; }   # rate-limited: retry
   head=$(( h ))
-  b=$(( head - 5 ));   # 5 behind the head: no reorgs [ $b -le $last ] && { sleep 6; continue; }
+  b=$(( head - 5 ))   # 5 behind the head: no reorgs
+  [ $b -le $last ] && { sleep 6; continue; }
   last=$b; launched=$((launched + 1))
   echo "launch $launched/$N block $b (head $head)"
   fetch_one $b &
