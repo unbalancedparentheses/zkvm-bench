@@ -17,6 +17,7 @@ DIR holds ethrex-replay cache files (cache_<network>_<block>.json, one block eac
 import argparse
 import json
 import random
+import threading
 import time
 import urllib.error
 import re
@@ -39,7 +40,9 @@ def load_caches(root):
 
 class Shim(BaseHTTPRequestHandler):
     caches = {}
-    upstream = ""
+    upstreams = []
+    turn = 0
+    lock = threading.Lock()
     witness_cache = {}
 
     def log_message(self, fmt, *args):
@@ -57,15 +60,25 @@ class Shim(BaseHTTPRequestHandler):
         return self.witness_cache[number]
 
     def forward(self, body):
-        # Free tiers rate-limit (429) and hiccup (5xx): back off and retry.
+        # Free tiers rate-limit (429) and hiccup (5xx): rotate over the upstreams, back off and retry.
+        # A JSON-RPC error that looks like a rate limit or a pruned/too-old state also moves to the next one.
         delay = 0.5
         for attempt in range(12):
+            with Shim.lock:
+                Shim.turn += 1
+                url = self.upstreams[Shim.turn % len(self.upstreams)]
             req = urllib.request.Request(
-                self.upstream, data=body, headers={"content-type": "application/json", "user-agent": "curl/8.5.0"}
+                url, data=body, headers={"content-type": "application/json", "user-agent": "curl/8.5.0"}
             )
             try:
                 with urllib.request.urlopen(req, timeout=120) as r:
-                    return r.read()
+                    data = r.read()
+                low = data[:400].lower()
+                if b'"error"' in low and any(k in low for k in (b"rate", b"limit", b"window", b"missing trie", b"not available", b"pruned", b"upgrade")):
+                    if attempt == 11:
+                        return data
+                else:
+                    return data
             except urllib.error.HTTPError as e:
                 if e.code != 429 and e.code < 500 or attempt == 11:
                     raise
@@ -112,13 +125,13 @@ class Shim(BaseHTTPRequestHandler):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--caches", required=True)
-    ap.add_argument("--upstream", required=True)
+    ap.add_argument("--upstream", required=True, help="one URL, or several separated by commas (rotated)")
     ap.add_argument("--port", type=int, default=8545)
     a = ap.parse_args()
     Shim.cache_dir = a.caches
     Shim.caches, _ = load_caches(a.caches)
-    Shim.upstream = a.upstream
-    print(f"shim: {len(Shim.caches)} cached blocks, upstream {a.upstream}, port {a.port}", file=sys.stderr)
+    Shim.upstreams = a.upstream.split(",")
+    print(f"shim: {len(Shim.caches)} cached blocks, upstreams {Shim.upstreams}, port {a.port}", file=sys.stderr)
     ThreadingHTTPServer(("127.0.0.1", a.port), Shim).serve_forever()
 
 

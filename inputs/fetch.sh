@@ -14,7 +14,7 @@ here=$(cd "$(dirname "$0")/.." && pwd); . "$here/versions.env"; . "$HOME/.cargo/
 N=${1:-12}; WORKERS=${2:-4}
 D=$WORK/inputs; mkdir -p $D/{caches,lambda,zisk-ethrex,zisk-reth,pico,logs}
 SHIM=http://127.0.0.1:18545
-rpc() { curl -s -m 20 -X POST -H 'content-type: application/json' --data "$1" "$RPC_UPSTREAM"; }
+rpc() { curl -s -m 20 -X POST -H 'content-type: application/json' -A curl/8.5.0 --data "$1" "${RPC_UPSTREAM%%,*}"; }
 if ! curl -s -m 2 -X POST -H 'content-type: application/json' --data '{"jsonrpc":"2.0","id":1,"method":"eth_chainId","params":[]}' $SHIM | grep -q result; then
   nohup python3 -I "$here/inputs/witness_shim.py" --caches $D/caches --upstream "$RPC_UPSTREAM" --port 18545 \
     >/dev/null 2>>$D/logs/shim.log &
@@ -54,7 +54,7 @@ while [ $launched -lt $N ]; do
   h=$(rpc '{"jsonrpc":"2.0","id":1,"method":"eth_blockNumber","params":[]}' | jq -r '.result // empty' 2>/dev/null)
   [ -z "$h" ] && { sleep 5; continue; }   # rate-limited: retry
   head=$(( h ))
-  b=$(( head - 2 )); [ $b -le $last ] && { sleep 6; continue; }
+  b=$(( head - 5 ));   # 5 behind the head: no reorgs [ $b -le $last ] && { sleep 6; continue; }
   last=$b; launched=$((launched + 1))
   echo "launch $launched/$N block $b (head $head)"
   fetch_one $b &
